@@ -2,6 +2,7 @@
 # Decisiones de arquitectura — Vinilos Android
  
 ---
+
 # Consideraciones de Arquitectura
  
 ## Por qué MVVM
