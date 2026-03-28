@@ -49,10 +49,6 @@ Repositorio backend BackVynils | [github.com/TheSoftwareDesignLab/BackVynils](ht
 | Santiago Guerrero |Dev| [@DSantiagoGuerrero](https://github.com/DSantiagoGuerrero) |
 | David Cabarcas |Dev| [@dcabarcasb](https://github.com/dcabarcasb) |
 
-**Reunión fija:** Lunes · 12:00 PM – 12:30:PM (GMT-5)  
-**Canal de comunicación:** Slack
-**Canal de código:** GitHub · rama `Main` como integración principal
-
 ---
 
 ## 🗂️ Secciones del proyecto
