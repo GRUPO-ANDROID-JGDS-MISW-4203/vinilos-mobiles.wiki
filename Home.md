@@ -63,6 +63,7 @@ Planeación del proyecto, backlog de producto, diseño UX/UI y configuración de
 - ⬜ Backlog HU01–HU08 con estimación en story points (Fibonacci) (./Inception/doc1)
 - ⬜ Prototipo UX/UI navegable con las 8 pantallas del MVP (./Inception/doc2)
 - ⬜ Reglas de trabajo y franja de reunión del equipo (./Inception/doc3)
+- ⬜ [User Story Map](./UserStoryMap) UserStoryMap
 ---
 
 ### [Sprint 1](./Sprint-1) · Semanas 3–4 · 8 story points
