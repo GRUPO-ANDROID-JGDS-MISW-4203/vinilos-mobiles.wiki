@@ -11,14 +11,14 @@
 
 Item | Detalle
 -- | --
-Historias de usuario (MVP) | [N] (HU01 – HU0N)
+Historias de usuario (MVP) | 8 (HU01 – HU08)
 Story points totales | [N] puntos
-Sprints de desarrollo | [N] iteraciones de [N] semanas
-Duración total | [N] semanas
-Equipo | [N] integrantes
-Repositorio | Ver repositorio
-Tablero | Ver GitHub Projects
-
+Sprints de desarrollo | 3 iteraciones de 2 semanas
+Inception| 1 iteraciones de 2 semanas
+Duración total | 8 semanas
+Equipo | 4 integrantes
+Repositorio del proyecto | [github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles) |
+Tablero GitHub Projects | [Ver tablero](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/projects?query=is%3Aopen) |
 
 <hr>
 <h2>📁 Estructura del repositorio</h2>
