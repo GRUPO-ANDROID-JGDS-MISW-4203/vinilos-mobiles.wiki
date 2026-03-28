@@ -2,8 +2,6 @@
 
 <img width="1133" height="569" alt="image" src="https://github.com/user-attachments/assets/c8d35ab8-884a-4301-80a5-0d7d652696d0" />
 
-### Cómo leer este mapa
-
 | Elemento | Descripción |
 |---|---|
 | **Backbone** | Actividades principales del usuario: Explorar álbumes, Explorar artistas y coleccionistas, Gestionar colección |
