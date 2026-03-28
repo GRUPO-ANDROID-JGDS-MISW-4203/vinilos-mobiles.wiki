@@ -38,6 +38,23 @@ Tablero | Ver GitHub Projects
 </html>
 ---
 
+## 👥 Equipo de desarrollo
+
+| Integrante | Rol | GitHub |
+|---|---|---|
+| [Juan Carlos Lopez] | [Dev] | [[@usuario](https://github.com/usuario)](https://github.com/usuario) |
+| [Giovanny Canasto] | [Dev] | [[@usuario](https://github.com/usuario)](https://github.com/giova555) |
+| [Santiago Guerrero] | [Dev] | [[@usuario](https://github.com/usuario)](https://github.com/usuario) |
+| [David Cabarcas] | [Dev] | [[@usuario](https://github.com/usuario)](https://github.com/usuario) |
+
+**Reunión fija:** [Día] · [HH:MM] – [HH:MM] hora Colombia (GMT-5)  
+**Canal de comunicación:** Slack
+**Canal de código:** GitHub · rama `Main` como integración principal
+
+---
+
+---
+
 ## 🗂️ Secciones del proyecto
 
 ### [[Inception](https://claude.ai/chat/Inception)](./Inception) · Semanas [N–N]
@@ -86,22 +103,6 @@ Tablero | Ver GitHub Projects
 
 **Entregables:** [Lista de entregables del sprint]
 
----
-
-## 👥 Equipo de desarrollo
-
-| Integrante | Rol | GitHub |
-|---|---|---|
-| [Nombre Apellido] | [Rol] | [[@usuario](https://github.com/usuario)](https://github.com/usuario) |
-| [Nombre Apellido] | [Rol] | [[@usuario](https://github.com/usuario)](https://github.com/usuario) |
-| [Nombre Apellido] | [Rol] | [[@usuario](https://github.com/usuario)](https://github.com/usuario) |
-| [Nombre Apellido] | [Rol] | [[@usuario](https://github.com/usuario)](https://github.com/usuario) |
-
-**Reunión fija:** [Día] · [HH:MM] – [HH:MM] hora Colombia (GMT-5)  
-**Canal de comunicación:** [Herramienta — Google Meet / Discord / Teams / Slack]  
-**Canal de código:** GitHub · rama `[nombre rama]` como integración principal
-
----
 
 ## 📋 Backlog del MVP
 
@@ -141,23 +142,3 @@ Tablero | Ver GitHub Projects
 | [Nombre del recurso] | [URL] |
 | [Nombre del recurso] | [URL] |
 | [Nombre del recurso] | [URL] |
-
----
-
-## 📁 Estructura del repositorio
-
-```
-[nombre-del-repositorio]/
-├── [carpeta principal]/
-│   └── [ruta al código fuente]/
-│       ├── [paquete 1]/     → [descripción]
-│       ├── [paquete 2]/     → [descripción]
-│       ├── [paquete 3]/     → [descripción]
-│       └── [paquete 4]/     → [descripción]
-├── README.md                → [descripción]
-└── wiki/                    → [descripción]
-```
-
----
-
-*Wiki mantenida por el equipo de desarrollo · Última actualización: [fecha] · [Nombre del curso] — [Universidad]*
