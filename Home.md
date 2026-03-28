@@ -42,10 +42,10 @@ Tablero GitHub Projects | [Ver tablero](https://github.com/GRUPO-ANDROID-JGDS-MI
 
 | Integrante | Rol | GitHub |
 |---|---|---|
-| Juan Carlos Lopez | [Dev] | [@usuario](https://github.com/usuario)](https://github.com/usuario) |
-| Giovanny Canasto | Dev| [@giova555](https://github.com/giova555) |
-| Santiago Guerrero | [Dev] | [@usuario](https://github.com/usuario)](https://github.com/usuario) |
-| David Cabarcas | [Dev] | [@usuario](https://github.com/usuario)](https://github.com/usuario) |
+| Juan Carlos Lopez |Dev| [@juanka0129](https://github.com/juanka0129)|
+| Giovanny Canasto |Dev| [@giova555](https://github.com/giova555) |
+| Santiago Guerrero |Dev| [@DSantiagoGuerrero](https://github.com/DSantiagoGuerrero) |
+| David Cabarcas |Dev| [@dcabarcasb](https://github.com/dcabarcasb) |
 
 **Reunión fija:** Lunes · 12:00 PM – 12:30:PM (GMT-5)  
 **Canal de comunicación:** Slack
@@ -53,7 +53,7 @@ Tablero GitHub Projects | [Ver tablero](https://github.com/GRUPO-ANDROID-JGDS-MI
 
 ---
 
----
+
 
 ## 🗂️ Secciones del proyecto
 
