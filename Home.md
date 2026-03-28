@@ -60,6 +60,8 @@ Planeación del proyecto, backlog de producto, diseño UX/UI y configuración de
 - ⬜ [Prototipo UX/UI navegable con las 8 pantallas del MVP](./Prototipo)
 - ⬜ [Reglas de trabajo y franja de reunión del equipo](./ReglasTrabajo)
 - ⬜ [User Story Map](./UserStoryMap)
+- ⬜ [Arquitectura](./Arquitectura)
+
 ---
 
 ### [Sprint 1](./Sprint-1) · Semanas 3–4 · 8 story points
