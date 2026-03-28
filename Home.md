@@ -81,7 +81,7 @@ Consulta del catálogo y detalle de álbumes. Base de navegación y consumo de l
 Directorio de artistas y comunidad de coleccionistas. Análisis de desempeño.
  
 | HU | Historia | Pts |Asignado|
-|---|---|---|
+|---|---|---|---|
 | [HU03](./HU03) | Consultar el listado de artistas | 3 |
 | [HU04](./HU04) | Consultar la información detallada de un artista | 5 |
 | [HU05](./HU05) | Consultar listado de coleccionistas | 5 |
@@ -94,7 +94,7 @@ Directorio de artistas y comunidad de coleccionistas. Análisis de desempeño.
 Detalle de coleccionista y operaciones de escritura. Pruebas de accesibilidad y exploración sistemática.
  
 | HU | Historia | Pts |Asignado|
-|---|---|---|
+|---|---|---|---|
 | [HU06](./HU06) | Consultar la información detallada de coleccionista | 5 |
 | [HU07](./HU07) | Crear un álbum | 5 |
 | [HU08](./HU08) | Asociar tracks con un álbum | 8 |
