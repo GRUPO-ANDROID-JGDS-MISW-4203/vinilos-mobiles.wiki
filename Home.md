@@ -103,18 +103,18 @@ Detalle de coleccionista y operaciones de escritura. Pruebas de accesibilidad y 
 
 
 ## 📋 Backlog del MVP
-
+ 
 | ID | Historia de usuario | Story points | Sprint |
 |---|---|---|---|
-| HU01 | [Nombre de la historia] | [N] | Sprint [N] |
-| HU02 | [Nombre de la historia] | [N] | Sprint [N] |
-| HU03 | [Nombre de la historia] | [N] | Sprint [N] |
-| HU04 | [Nombre de la historia] | [N] | Sprint [N] |
-| HU05 | [Nombre de la historia] | [N] | Sprint [N] |
-| HU06 | [Nombre de la historia] | [N] | Sprint [N] |
-| HU07 | [Nombre de la historia] | [N] | Sprint [N] |
-| HU08 | [Nombre de la historia] | [N] | Sprint [N] |
-| **Total** | | **[N] pts** | |
+| HU01 | Consultar catálogo de álbumes | 3 | Sprint 1 |
+| HU02 | Consultar la información detallada de un álbum | 5 | Sprint 1 |
+| HU03 | Consultar el listado de artistas | 3 | Sprint 2 |
+| HU04 | Consultar la información detallada de un artista | 5 | Sprint 2 |
+| HU05 | Consultar listado de coleccionistas | 5 | Sprint 2 |
+| HU06 | Consultar la información detallada de coleccionista | 5 | Sprint 3 |
+| HU07 | Crear un álbum | 5 | Sprint 3 |
+| HU08 | Asociar tracks con un álbum | 8 | Sprint 3 |
+| **Total** | | **34 pts** | |
 
 ---
 
