@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>🎵 [Nombre del proyecto] — Wiki del proyecto</h1>
+<!--StartFragment--><html><head></head><body><h1>🎵 Vinilos App Nativa Android — Wiki del proyecto</h1>
 <p>[Descripción breve de la aplicación y su propósito]. Desarrollada en [lenguaje] como parte del curso <strong>[Nombre del curso]</strong> · [Universidad].</p>
 <blockquote>
 <p><strong>Stack:</strong> [Tecnología 1] · [Tecnología 2] · [Patrón arquitectural] · [Librería HTTP] · [Base de datos local] · [Navegación]
