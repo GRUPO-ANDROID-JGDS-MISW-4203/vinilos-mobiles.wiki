@@ -68,8 +68,8 @@ Planeación del proyecto, backlog de producto, diseño UX/UI y configuración de
 ### [Sprint 1](./Sprint-1) · Semanas 3–4 · 8 story points
 Consulta del catálogo y detalle de álbumes. Base de navegación y consumo de la API.
  
-| HU | Historia | Pts | 
-|---|---|---|
+| HU | Historia | Pts | Asignado |
+|---|---|---|---|
 | [HU01](./HU01) | Consultar catálogo de álbumes | 3 |
 | [HU02](./HU02) | Consultar la información detallada de un álbum | 5 |
 
