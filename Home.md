@@ -43,11 +43,11 @@ Tablero | Ver GitHub Projects
 | Integrante | Rol | GitHub |
 |---|---|---|
 | Juan Carlos Lopez | [Dev] | [@usuario](https://github.com/usuario)](https://github.com/usuario) |
-| Giovanny Canasto | [Dev] | @giova555(https://github.com/giova555)|
+| Giovanny Canasto | Dev| [@giova555](https://github.com/giova555) |
 | Santiago Guerrero | [Dev] | [@usuario](https://github.com/usuario)](https://github.com/usuario) |
 | David Cabarcas | [Dev] | [@usuario](https://github.com/usuario)](https://github.com/usuario) |
 
-**Reunión fija:** [Día] · [HH:MM] – [HH:MM] hora Colombia (GMT-5)  
+**Reunión fija:** Lunes · 12:00 PM – 12:30:PM (GMT-5)  
 **Canal de comunicación:** Slack
 **Canal de código:** GitHub · rama `Main` como integración principal
 
