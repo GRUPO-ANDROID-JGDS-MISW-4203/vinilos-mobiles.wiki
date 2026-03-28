@@ -33,29 +33,9 @@ Tablero | Ver GitHub Projects
 └── wiki/                    → [descripción]
 </code></pre>
 <hr>
-<p><em>Wiki mantenida por el equipo de desarrollo · Última actualización: [fecha] · [Nombre del curso] — [Universidad]</em></p></body></html><!--EndFragment-->
+</body></html>
 </body>
-</html># 🎵 [Nombre del proyecto] — Wiki del proyecto
-
-[Descripción breve de la aplicación y su propósito]. Desarrollada en [lenguaje] como parte del curso **[Nombre del curso]** · [Universidad].
-
-> **Stack:** [Tecnología 1] · [Tecnología 2] · [Patrón arquitectural] · [Librería HTTP] · [Base de datos local] · [Navegación]
-> **Backend:** [Nombre del backend] · URL base: `[URL base de la API]`
-
----
-
-## 📊 Resumen del proyecto
-
-| Item | Detalle |
-|---|---|
-| Historias de usuario (MVP) | [N] (HU01 – HU0N) |
-| Story points totales | [N] puntos |
-| Sprints de desarrollo | [N] iteraciones de [N] semanas |
-| Duración total | [N] semanas |
-| Equipo | [N] integrantes |
-| Repositorio | [[Ver repositorio](https://claude.ai/)](../../) |
-| Tablero | [[Ver GitHub Projects](https://claude.ai/projects)](../../projects) |
-
+</html>
 ---
 
 ## 🗂️ Secciones del proyecto
