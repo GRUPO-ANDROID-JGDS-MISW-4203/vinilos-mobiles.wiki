@@ -42,10 +42,10 @@ Tablero | Ver GitHub Projects
 
 | Integrante | Rol | GitHub |
 |---|---|---|
-| [Juan Carlos Lopez] | [Dev] | [[@usuario](https://github.com/usuario)](https://github.com/usuario) |
-| [Giovanny Canasto] | [Dev] | [[@usuario](https://github.com/usuario)](https://github.com/giova555) |
-| [Santiago Guerrero] | [Dev] | [[@usuario](https://github.com/usuario)](https://github.com/usuario) |
-| [David Cabarcas] | [Dev] | [[@usuario](https://github.com/usuario)](https://github.com/usuario) |
+| Juan Carlos Lopez | [Dev] | [@usuario](https://github.com/usuario)](https://github.com/usuario) |
+| Giovanny Canasto | [Dev] | [@giova555](https://github.com/usuario)](https://github.com/giova555) |
+| Santiago Guerrero | [Dev] | [@usuario](https://github.com/usuario)](https://github.com/usuario) |
+| David Cabarcas | [Dev] | [@usuario](https://github.com/usuario)](https://github.com/usuario) |
 
 **Reunión fija:** [Día] · [HH:MM] – [HH:MM] hora Colombia (GMT-5)  
 **Canal de comunicación:** Slack
