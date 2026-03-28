@@ -12,7 +12,7 @@
 Item | Detalle
 -- | --
 Historias de usuario (MVP) | 8 (HU01 – HU08)
-Story points totales | [N] puntos
+Story points totales | 34  puntos
 Sprints de desarrollo | 3 iteraciones de 2 semanas
 Inception| 1 iteraciones de 2 semanas
 Duración total | 8 semanas
@@ -68,10 +68,10 @@ Planeación del proyecto, backlog de producto, diseño UX/UI y configuración de
 ### [Sprint 1](./Sprint-1) · Semanas 3–4 · 8 story points
 Consulta del catálogo y detalle de álbumes. Base de navegación y consumo de la API.
  
-| HU | Historia | Pts |
+| HU | Historia | Pts |Asignado|
 |---|---|---|
-| HU01 | Consultar catálogo de álbumes | 3 |
-| HU02 | Consultar la información detallada de un álbum | 5 |
+| [HU01](./HU01) | Consultar catálogo de álbumes | 3 |
+| [HU02](./HU02) | Consultar la información detallada de un álbum | 5 |
 
 **Entregables:** [Lista de entregables del sprint]
 
@@ -80,11 +80,11 @@ Consulta del catálogo y detalle de álbumes. Base de navegación y consumo de l
 ### [Sprint 2](./Sprint-2) · Semanas 5–6 · 13 story points
 Directorio de artistas y comunidad de coleccionistas. Análisis de desempeño.
  
-| HU | Historia | Pts |
+| HU | Historia | Pts |Asignado|
 |---|---|---|
-| HU03 | Consultar el listado de artistas | 3 |
-| HU04 | Consultar la información detallada de un artista | 5 |
-| HU05 | Consultar listado de coleccionistas | 5 |
+| [HU03](./HU03) | Consultar el listado de artistas | 3 |
+| [HU04](./HU04) | Consultar la información detallada de un artista | 5 |
+| [HU05](./HU05) | Consultar listado de coleccionistas | 5 |
 
 **Entregables:** [Lista de entregables del sprint]
 
@@ -93,11 +93,11 @@ Directorio de artistas y comunidad de coleccionistas. Análisis de desempeño.
 ### [Sprint 3](./Sprint-3) · Semanas 7–8 · 13 story points
 Detalle de coleccionista y operaciones de escritura. Pruebas de accesibilidad y exploración sistemática.
  
-| HU | Historia | Pts |
+| HU | Historia | Pts |Asignado|
 |---|---|---|
-| HU06 | Consultar la información detallada de coleccionista | 5 |
-| HU07 | Crear un álbum | 5 |
-| HU08 | Asociar tracks con un álbum | 8 |
+| [HU06](./HU06) | Consultar la información detallada de coleccionista | 5 |
+| [HU07](./HU07) | Crear un álbum | 5 |
+| [HU08](./HU08) | Asociar tracks con un álbum | 8 |
 
 **Entregables:** [Lista de entregables del sprint]
 
