@@ -1,0 +1,1 @@
+https://www.figma.com/design/YHWZ7k9sN13yBCpuC5NDFY/VinylApp?node-id=1-214&m=dev&t=9G9wUaGE3posXqFn-1
