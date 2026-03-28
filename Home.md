@@ -60,7 +60,7 @@ Repositorio backend BackVynils | [github.com/TheSoftwareDesignLab/BackVynils](ht
 ### [Inception](./Inception) · Semanas 1–2
 Planeación del proyecto, backlog de producto, diseño UX/UI y configuración del equipo.
 - ⬜ Repositorio GitHub con GitFlow configurado (./Inception/pag1)
-- ⬜ Backlog HU01–HU08 con estimación en story points (Fibonacci) (./Inception/doc1)
+- ⬜ [Backlog HU01–HU08 con estimación en story points (Fibonacci)] (./BackLog)
 - ⬜ Prototipo UX/UI navegable con las 8 pantallas del MVP (./Inception/doc2)
 - ⬜ Reglas de trabajo y franja de reunión del equipo (./Inception/doc3)
 - ⬜ [User Story Map](./UserStoryMap) UserStoryMap
