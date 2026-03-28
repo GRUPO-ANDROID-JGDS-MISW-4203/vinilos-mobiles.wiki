@@ -20,9 +20,9 @@ Equipo | 4 integrantes
 Repositorio del proyecto | [Ver Repositorio](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles) |
 Tablero GitHub Projects | [Ver tablero](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/projects?query=is%3Aopen) |
 
-<hr>
+<!--<hr>
 <h2>📁 Estructura del repositorio</h2>
-<pre><code>[nombre-del-repositorio]/
+<pre><code>vinilos-mobiles/
 ├── [carpeta principal]/
 │   └── [ruta al código fuente]/
 │       ├── [paquete 1]/     → [descripción]
@@ -32,7 +32,7 @@ Tablero GitHub Projects | [Ver tablero](https://github.com/GRUPO-ANDROID-JGDS-MI
 ├── README.md                → [descripción]
 └── wiki/                    → [descripción]
 </code></pre>
-<hr>
+<hr>-->
 </body></html>
 </body>
 </html>
