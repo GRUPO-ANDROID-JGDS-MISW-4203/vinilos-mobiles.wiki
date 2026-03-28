@@ -19,6 +19,7 @@ Duración total | 8 semanas
 Equipo | 4 integrantes
 Repositorio del proyecto | [Ver Repositorio](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles) |
 Tablero GitHub Projects | [Ver tablero](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/projects?query=is%3Aopen) |
+Repositorio backend BackVynils | [github.com/TheSoftwareDesignLab/BackVynils](https://github.com/TheSoftwareDesignLab/BackVynils) |
 
 <!--<hr>
 <h2>📁 Estructura del repositorio</h2>
@@ -36,6 +37,7 @@ Tablero GitHub Projects | [Ver tablero](https://github.com/GRUPO-ANDROID-JGDS-MI
 </body></html>
 </body>
 </html>
+
 ---
 
 ## 👥 Equipo de desarrollo
@@ -53,53 +55,49 @@ Tablero GitHub Projects | [Ver tablero](https://github.com/GRUPO-ANDROID-JGDS-MI
 
 ---
 
-
-
 ## 🗂️ Secciones del proyecto
 
-### [[Inception](https://claude.ai/chat/Inception)](./Inception) · Semanas [N–N]
-[Descripción breve de los objetivos del sprint de inception.]
-
-- ⬜ [Entregable 1]
-- ⬜ [Entregable 2]
-- ⬜ [Entregable 3]
-- ⬜ [Entregable 4]
-
+### [Inception](./Inception) · Semanas 1–2
+Planeación del proyecto, backlog de producto, diseño UX/UI y configuración del equipo.
+- ⬜ Repositorio GitHub con GitFlow configurado (./Inception/pag1)
+- ⬜ Backlog HU01–HU08 con estimación en story points (Fibonacci) (./Inception/doc1)
+- ⬜ Prototipo UX/UI navegable con las 8 pantallas del MVP (./Inception/doc2)
+- ⬜ Reglas de trabajo y franja de reunión del equipo (./Inception/doc3)
 ---
 
-### [[Sprint 1](https://claude.ai/chat/Sprint-1)](./Sprint-1) · Semanas [N–N] · [N] story points
-[Descripción breve del foco del sprint.]
-
-| HU | Historia | Puntos | Estado |
-|---|---|---|---|
-| HU0[N] | [Nombre de la historia] | [N] | ⬜ Pendiente |
-| HU0[N] | [Nombre de la historia] | [N] | ⬜ Pendiente |
+### [Sprint 1](./Sprint-1) · Semanas 3–4 · 8 story points
+Consulta del catálogo y detalle de álbumes. Base de navegación y consumo de la API.
+ 
+| HU | Historia | Pts |
+|---|---|---|
+| HU01 | Consultar catálogo de álbumes | 3 |
+| HU02 | Consultar la información detallada de un álbum | 5 |
 
 **Entregables:** [Lista de entregables del sprint]
 
 ---
 
-### [[Sprint 2](https://claude.ai/chat/Sprint-2)](./Sprint-2) · Semanas [N–N] · [N] story points
-[Descripción breve del foco del sprint.]
-
-| HU | Historia | Puntos | Estado |
-|---|---|---|---|
-| HU0[N] | [Nombre de la historia] | [N] | ⬜ Pendiente |
-| HU0[N] | [Nombre de la historia] | [N] | ⬜ Pendiente |
-| HU0[N] | [Nombre de la historia] | [N] | ⬜ Pendiente |
+### [Sprint 2](./Sprint-2) · Semanas 5–6 · 13 story points
+Directorio de artistas y comunidad de coleccionistas. Análisis de desempeño.
+ 
+| HU | Historia | Pts |
+|---|---|---|
+| HU03 | Consultar el listado de artistas | 3 |
+| HU04 | Consultar la información detallada de un artista | 5 |
+| HU05 | Consultar listado de coleccionistas | 5 |
 
 **Entregables:** [Lista de entregables del sprint]
 
 ---
 
-### [[Sprint 3](https://claude.ai/chat/Sprint-3)](./Sprint-3) · Semanas [N–N] · [N] story points
-[Descripción breve del foco del sprint.]
-
-| HU | Historia | Puntos | Estado |
-|---|---|---|---|
-| HU0[N] | [Nombre de la historia] | [N] | ⬜ Pendiente |
-| HU0[N] | [Nombre de la historia] | [N] | ⬜ Pendiente |
-| HU0[N] | [Nombre de la historia] | [N] | ⬜ Pendiente |
+### [Sprint 3](./Sprint-3) · Semanas 7–8 · 13 story points
+Detalle de coleccionista y operaciones de escritura. Pruebas de accesibilidad y exploración sistemática.
+ 
+| HU | Historia | Pts |
+|---|---|---|
+| HU06 | Consultar la información detallada de coleccionista | 5 |
+| HU07 | Crear un álbum | 5 |
+| HU08 | Asociar tracks con un álbum | 8 |
 
 **Entregables:** [Lista de entregables del sprint]
 
@@ -122,14 +120,13 @@ Tablero GitHub Projects | [Ver tablero](https://github.com/GRUPO-ANDROID-JGDS-MI
 
 ## ⚙️ Reglas de trabajo en equipo
 
-1. [Regla 1]
-2. [Regla 2]
-3. [Regla 3]
-4. [Regla 4]
-5. [Regla 5]
-6. [Regla 6]
-7. [Regla 7]
-8. [Regla 8]
+1. Asistencia obligatoria a la reunión de los lunes..
+2. Todo PR debe ser revisado y aprobado por al menos un compañero antes de hacer merge. Modalidad: **squash and merge**.
+3. Toda tarea debe estar registrada como issue en el tablero antes de comenzar la implementación.
+4. El código debe pasar todas las pruebas locales antes de hacer push a `develop`.
+5. Los commits siguen el formato: `feat(HU01): descripción breve del cambio`.
+6. Respetar los tiempos de entrega acordados. Informar al equipo con anticipación si hay bloqueos.
+ 
 
 ---
 
