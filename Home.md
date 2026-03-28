@@ -43,7 +43,7 @@ Tablero | Ver GitHub Projects
 | Integrante | Rol | GitHub |
 |---|---|---|
 | Juan Carlos Lopez | [Dev] | [@usuario](https://github.com/usuario)](https://github.com/usuario) |
-| Giovanny Canasto | [Dev] | @giova555(https://github.com/usuario)](https://github.com/giova555) |
+| Giovanny Canasto | [Dev] | @giova555(https://github.com/giova555)|
 | Santiago Guerrero | [Dev] | [@usuario](https://github.com/usuario)](https://github.com/usuario) |
 | David Cabarcas | [Dev] | [@usuario](https://github.com/usuario)](https://github.com/usuario) |
 
