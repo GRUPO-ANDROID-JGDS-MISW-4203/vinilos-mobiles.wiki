@@ -59,8 +59,8 @@ Consulta del catálogo y detalle de álbumes. Base de navegación y consumo de l
 
 | HU | Historia | Pts | Responsable líder |
 |---|---|---:|---|
-| HU01 | Consultar catálogo de álbumes | 3 | Juan Carlos López |
-| HU02 | Consultar la información detallada de un álbum | 5 | Santiago Guerrero |
+| HU01 | Consultar catálogo de álbumes | 3 |  |
+| HU02 | Consultar la información detallada de un álbum | 5 |  |
 
 **Entregables del sprint:** estrategia de pruebas, artefactos de prueba, enlace al repositorio, APK, README técnico y documentos de diseño/arquitectura.
 
@@ -71,9 +71,9 @@ Directorio de artistas y comunidad de coleccionistas. Consolidación de integrac
 
 | HU | Historia | Pts | Responsable líder |
 |---|---|---:|---|
-| HU03 | Consultar el listado de artistas | 3 | Giovanny Canasto |
-| HU04 | Consultar la información detallada de un artista | 5 | Juan Carlos López |
-| HU05 | Consultar listado de coleccionistas | 5 | David Cabarcas |
+| HU03 | Consultar el listado de artistas | 3 |  |
+| HU04 | Consultar la información detallada de un artista | 5 |  |
+| HU05 | Consultar listado de coleccionistas | 5 | |
 
 **Entregables del sprint:** estrategia de pruebas, artefactos de prueba, enlace al repositorio, APK, README técnico y documentos de diseño/arquitectura.
 
@@ -84,9 +84,9 @@ Detalle de coleccionista y operaciones de escritura. Pruebas de accesibilidad, c
 
 | HU | Historia | Pts | Responsable líder |
 |---|---|---:|---|
-| HU06 | Consultar la información detallada de coleccionista | 5 | Giovanny Canasto |
-| HU07 | Crear un álbum | 5 | David Cabarcas |
-| HU08 | Asociar tracks con un álbum | 8 | Santiago Guerrero |
+| HU06 | Consultar la información detallada de coleccionista | 5 | |
+| HU07 | Crear un álbum | 5 | |
+| HU08 | Asociar tracks con un álbum | 8 | |
 
 **Entregables del sprint:** estrategia de pruebas, artefactos de prueba, enlace al repositorio, APK, README técnico y documentos de diseño/arquitectura.
 
