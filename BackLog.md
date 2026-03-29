@@ -1,7 +1,7 @@
 ## 📋 Backlog del MVP
  
 | ID | Historia de usuario | Story points | Sprint | Responsables |
-|---|---|---|---|
+|---|---|---|---|---|
 | [HU01](./HU01) | Consultar catálogo de álbumes | 3 | Sprint 1 | |
 | [HU02](./HU02) | Consultar la información detallada de un álbum | 5 | Sprint 1 | |
 | [HU03](./HU03) | Consultar el listado de artistas | 3 | Sprint 2 | |
