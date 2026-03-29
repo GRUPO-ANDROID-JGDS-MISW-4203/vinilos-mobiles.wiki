@@ -1,113 +1,101 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>🎵 Vinilos App Nativa Android — Wiki del proyecto</h1>
-<p>[Descripción breve de la aplicación y su propósito]. Desarrollada en [lenguaje] como parte del curso <strong>[Nombre del curso]</strong> · [Universidad].</p>
-<blockquote>
-<p><strong>Stack:</strong> [Tecnología 1] · [Tecnología 2] · [Patrón arquitectural] · [Librería HTTP] · [Base de datos local] · [Navegación]
-<strong>Backend:</strong> [Nombre del backend] · URL base: <code>[URL base de la API]</code></p>
-</blockquote>
-<hr>
-<h2>📊 Resumen del proyecto</h2>
+# Vinilos App Nativa Android — Wiki del proyecto
 
-Item | Detalle
--- | --
-Historias de usuario (MVP) | 8 (HU01 – HU08)
-Story points totales | 34  puntos
-Sprints de desarrollo | 3 iteraciones de 2 semanas
-Inception| 1 iteraciones de 2 semanas
-Duración total | 8 semanas
-Equipo | 4 integrantes
-Repositorio del proyecto | [Ver Repositorio](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles) |
-Tablero GitHub Projects | [Ver tablero](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/projects?query=is%3Aopen) |
-Repositorio backend BackVynils | [github.com/TheSoftwareDesignLab/BackVynils](https://github.com/TheSoftwareDesignLab/BackVynils) |
+Aplicación móvil nativa Android para la plataforma **Vinilos**, desarrollada en **Kotlin** como parte del curso **Ingeniería de Software para Aplicaciones Móviles** de la **Maestría en Ingeniería de Software (MISO) - Universidad de los Andes**.
 
-<!--<hr>
-<h2>📁 Estructura del repositorio</h2>
-<pre><code>vinilos-mobiles/
-├── [carpeta principal]/
-│   └── [ruta al código fuente]/
-│       ├── [paquete 1]/     → [descripción]
-│       ├── [paquete 2]/     → [descripción]
-│       ├── [paquete 3]/     → [descripción]
-│       └── [paquete 4]/     → [descripción]
-├── README.md                → [descripción]
-└── wiki/                    → [descripción]
-</code></pre>
-<hr>-->
-</body></html>
-</body>
-</html>
+> Stack: Kotlin · Android SDK · MVVM · Retrofit · Room · Navigation Component · LiveData  
+> Backend de referencia: BackVynils  
+> Repositorio backend: `https://github.com/TheSoftwareDesignLab/BackVynils`  
+> URL base API: `PENDIENTE_DEFINIR_URL_DESPLIEGUE`
 
 ---
 
-## 👥 Equipo de desarrollo
+## Resumen del proyecto
+
+| Ítem | Detalle |
+|---|---|
+| MVP | 8 historias de usuario (HU01 – HU08) |
+| Story points totales | 34 puntos |
+| Iteración actual | Inception |
+| Sprints de desarrollo | 3 iteraciones de 2 semanas |
+| Duración total | 8 semanas |
+| Equipo | 4 integrantes |
+| Repositorio | [Ver repositorio](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles) |
+| Tablero | [Ver tablero](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/projects) |
+| Wiki | [Ver wiki](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki) |
+| Backend | [BackVynils](https://github.com/TheSoftwareDesignLab/BackVynils) |
+
+---
+
+## Equipo de desarrollo
 
 | Integrante | Rol | GitHub |
 |---|---|---|
-| Juan Carlos Lopez |Dev| [@juanka0129](https://github.com/juanka0129)|
-| Giovanny Canasto |Dev| [@giova555](https://github.com/giova555) |
-| Santiago Guerrero |Dev| [@DSantiagoGuerrero](https://github.com/DSantiagoGuerrero) |
-| David Cabarcas |Dev| [@dcabarcasb](https://github.com/dcabarcasb) |
+| Juan Carlos López | Developer | [@juanka0129](https://github.com/juanka0129) |
+| Giovanny Canasto | Developer | [@giova555](https://github.com/giova555) |
+| Santiago Guerrero | Developer | [@DSantiagoGuerrero](https://github.com/DSantiagoGuerrero) |
+| David Cabarcas | Developer | [@dcabarcasb](https://github.com/dcabarcasb) |
 
 ---
 
-## 🗂️ Secciones del proyecto
+## Secciones del proyecto
 
-### [Inception](./Inception) · Semanas 1–2
-Planeación del proyecto, backlog de producto, diseño UX/UI y configuración del equipo.
-- ⬜ Repositorio GitHub con GitFlow configurado (./Inception/pag1)
-- ⬜ [Backlog HU01–HU08 con estimación en story points (Fibonacci)](./BackLog)
-- ⬜ [Prototipo UX/UI navegable con las 8 pantallas del MVP](./Prototipo)
-- ⬜ [Reglas de trabajo y franja de reunión del equipo](./ReglasTrabajo)
-- ⬜ [User Story Map](./UserStoryMap)
-- ⬜ [Arquitectura](./Arquitectura)
+### [Inception](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Inception) · Semanas 1–2
+Planeación del proyecto, backlog de producto, diseño UX/UI, reglas de trabajo y configuración del repositorio.
+
+- [x] Repositorio GitHub público
+- [x] Milestones de Sprint 1, Sprint 2 y Sprint 3
+- [x] Wiki con secciones por iteración
+- [x] Backlog HU01–HU08 con story points
+- [x] Reglas de trabajo y franja fija del lunes
+- [x] User Story Map
+- [x] Arquitectura inicial
+- [x] Prototipo UX/UI navegable
+- [x] Issues por tarea de implementación
 
 ---
 
-### [Sprint 1](./Sprint-1) · Semanas 3–4 · 8 story points
+### [Sprint 1](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Sprint-1) · Semanas 3–4 · 8 story points
 Consulta del catálogo y detalle de álbumes. Base de navegación y consumo de la API.
- 
-| HU | Historia | Pts | Asignado |
-|---|---|---|---|
-| [HU01](./HU01) | Consultar catálogo de álbumes | 3 |
-| [HU02](./HU02) | Consultar la información detallada de un álbum | 5 |
 
-**Entregables:** [Lista de entregables del sprint]
+| HU | Historia | Pts | Responsable líder |
+|---|---|---:|---|
+| HU01 | Consultar catálogo de álbumes | 3 | Juan Carlos López |
+| HU02 | Consultar la información detallada de un álbum | 5 | Santiago Guerrero |
 
----
-
-### [Sprint 2](./Sprint-2) · Semanas 5–6 · 13 story points
-Directorio de artistas y comunidad de coleccionistas. Análisis de desempeño.
- 
-| HU | Historia | Pts |Asignado|
-|---|---|---|---|
-| [HU03](./HU03) | Consultar el listado de artistas | 3 |
-| [HU04](./HU04) | Consultar la información detallada de un artista | 5 |
-| [HU05](./HU05) | Consultar listado de coleccionistas | 5 |
-
-**Entregables:** [Lista de entregables del sprint]
+**Entregables del sprint:** estrategia de pruebas, artefactos de prueba, enlace al repositorio, APK, README técnico y documentos de diseño/arquitectura.
 
 ---
 
-### [Sprint 3](./Sprint-3) · Semanas 7–8 · 13 story points
-Detalle de coleccionista y operaciones de escritura. Pruebas de accesibilidad y exploración sistemática.
- 
-| HU | Historia | Pts |Asignado|
-|---|---|---|---|
-| [HU06](./HU06) | Consultar la información detallada de coleccionista | 5 |
-| [HU07](./HU07) | Crear un álbum | 5 |
-| [HU08](./HU08) | Asociar tracks con un álbum | 8 |
+### [Sprint 2](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Sprint-2) · Semanas 5–6 · 13 story points
+Directorio de artistas y comunidad de coleccionistas. Consolidación de integración y primeras validaciones de desempeño.
 
-**Entregables:** [Lista de entregables del sprint]
+| HU | Historia | Pts | Responsable líder |
+|---|---|---:|---|
+| HU03 | Consultar el listado de artistas | 3 | Giovanny Canasto |
+| HU04 | Consultar la información detallada de un artista | 5 | Juan Carlos López |
+| HU05 | Consultar listado de coleccionistas | 5 | David Cabarcas |
+
+**Entregables del sprint:** estrategia de pruebas, artefactos de prueba, enlace al repositorio, APK, README técnico y documentos de diseño/arquitectura.
 
 ---
 
-## 🔗 Recursos y referencias
+### [Sprint 3](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Sprint-3) · Semanas 7–8 · 18 story points
+Detalle de coleccionista y operaciones de escritura. Pruebas de accesibilidad, calidad y cierre funcional del MVP.
 
-| Recurso | Enlace |
-|---|---|
-| [Nombre del recurso] | [URL] |
-| [Nombre del recurso] | [URL] |
-| [Nombre del recurso] | [URL] |
-| [Nombre del recurso] | [URL] |
-| [Nombre del recurso] | [URL] |
+| HU | Historia | Pts | Responsable líder |
+|---|---|---:|---|
+| HU06 | Consultar la información detallada de coleccionista | 5 | Giovanny Canasto |
+| HU07 | Crear un álbum | 5 | David Cabarcas |
+| HU08 | Asociar tracks con un álbum | 8 | Santiago Guerrero |
+
+**Entregables del sprint:** estrategia de pruebas, artefactos de prueba, enlace al repositorio, APK, README técnico y documentos de diseño/arquitectura.
+
+---
+
+## Recursos y referencias
+
+- [Repositorio backend BackVynils](https://github.com/TheSoftwareDesignLab/BackVynils)
+- [Dribbble - Mobile App](https://dribbble.com/search/mobile%20app)
+- [Dribbble - Material Design](https://dribbble.com/search/material%20design)
+- [Libro Mobile App Development - Chapter 1](https://uniandes-se4ma.gitlab.io/books/chapter1.html)
+- [Wireframe, Mockup, Prototype: What is What?](https://uxplanet.org/wireframe-mockup-prototype-what-is-what-8cf2966e5a8b)
