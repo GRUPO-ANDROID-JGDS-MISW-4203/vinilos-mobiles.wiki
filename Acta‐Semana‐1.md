@@ -20,7 +20,7 @@ Definir la organización inicial del equipo, reglas de trabajo, backlog del MVP,
 ## Decisiones tomadas
 - Se adopta MVVM como patrón principal.
 - Se usará Kotlin y Android nativo.
-- El tablero tendrá las columnas ToDo, Diseño, Implementación, Integración, Pruebas y Done.
+- El tablero tendrá las columnas ToDo, Diseño, InProgress, Implementación, Pruebas, Integración y Done.
 - Se mantendrán 3 milestones: Sprint 1, Sprint 2 y Sprint 3.
 - Se documentará toda decisión relevante en la wiki.
 
