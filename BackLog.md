@@ -10,4 +10,4 @@
 | [HU06](./HU06) | Consultar la información detallada de coleccionista | 5 | Sprint 3 | |
 | [HU07](./HU07) | Crear un álbum | 5 | Sprint 3 | |
 | [HU08](./HU08) | Asociar tracks con un álbum | 8 | Sprint 3 | |
-| **Total** | | **34 pts** | |
+| **Total** | | **34 pts** | | |
