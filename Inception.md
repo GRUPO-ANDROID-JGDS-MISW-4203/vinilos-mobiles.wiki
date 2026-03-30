@@ -22,7 +22,7 @@ Definir la planeación inicial del proyecto Vinilos para Android, incluyendo bac
 - [ReglasTrabajo](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/ReglasTrabajo)
 - [Arquitectura](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Arquitectura)
 - [User Story Map](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/User-Story-Map)
-- [Prototipo UX/UI](./PrototipoD)
+- [Prototipo UX/UI](./Prototipo)
 - [Acta Semana 1](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Acta-Semana-1)
 
 ## Estado de avance esperado en la semana 1
