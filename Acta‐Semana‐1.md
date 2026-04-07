@@ -16,6 +16,7 @@ Definir la organización inicial del equipo, reglas de trabajo, backlog del MVP,
 5. Revisión del backend BackVynils.
 6. Definición de tareas para backlog y creación de issues.
 7. Revisión del prototipo UX/UI y su cobertura sobre las 8 historias.
+9. Franja de reunion de equipo: Lunes 8 pm
 
 ## Decisiones tomadas
 - Se adopta MVVM como patrón principal.
