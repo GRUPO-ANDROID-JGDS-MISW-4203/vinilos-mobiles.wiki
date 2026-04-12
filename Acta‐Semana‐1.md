@@ -40,5 +40,5 @@ Definir la organización inicial del equipo, reglas de trabajo, backlog del MVP,
 - No hay workflow de Actions configurado.
 
 ## Evidencias
-- Captura de reunión: `PENDIENTE_ADJUNTAR`
-- Enlace de prototipo: `PENDIENTE_PEGAR`
+- Captura de reunión: [Semana 1](https://uniandes-my.sharepoint.com/personal/g_canasto_uniandes_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fg%5Fcanasto%5Funiandes%5Fedu%5Fco%2FDocuments%2FInception%2FAplicaciones%20Moviles%20Inception%2D20260329%5F192359%2DGrabaci%C3%B3n%20de%20la%20reuni%C3%B3n%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E453197e0%2D543f%2D401e%2D8ffb%2D944785d9e77f)
+- Enlace de prototipo: Se agregara en la semana 2
