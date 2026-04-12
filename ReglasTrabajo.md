@@ -2,7 +2,7 @@
 
 ## Reglas de trabajo en equipo
 
-1. La reunión fija del equipo será todos los **lunes de 12:00 PM a 1:00 PM (GMT-5)**. La asistencia es obligatoria.
+1. La reunión fija del equipo será todos los **lunes de 08:00 PM a 09:00 PM (GMT-5)**. La asistencia es obligatoria.
 2. El canal principal de comunicación será **Slack** y el canal oficial de código será **GitHub**.
 3. La rama de integración del equipo será **`develop`**. La rama estable será **`main`**. La rama **`release`** se usará para preparación de entregas.
 4. Toda implementación debe hacerse en ramas `feature/HUxx-nombre-corto`.
