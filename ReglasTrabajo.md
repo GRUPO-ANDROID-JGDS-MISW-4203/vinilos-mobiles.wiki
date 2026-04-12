@@ -1,4 +1,4 @@
-# ReglasTrabajo
+# Reglas de Trabajo
 
 ## Reglas de trabajo en equipo
 
