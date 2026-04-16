@@ -9,7 +9,7 @@ Construir la base funcional de navegación, consumo de API y visualización del 
 
 ## Entregables esperados
 - Código fuente funcional del sprint
-- [Estrategia y artefactos de prueba]( https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQB3uxkrnJ5lQ7x0WBdS3WPmARH6eUAnQm7px3nMbC6jOSg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=dwJ0zk )
+- [Estrategia y artefactos de prueba](https://uniandes-my.sharepoint.com/:w:/g/personal/d_cabarcasb_uniandes_edu_co/IQC_icqx1Wb5R5niKC__FU2rAQMqWx9edbwdMl2luhOxglU?e=IA4Snc)
 - APK instalable
 - README actualizado
 - Documentación de arquitectura y decisiones
