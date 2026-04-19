@@ -52,7 +52,7 @@ Planeación del proyecto, backlog de producto, diseño UX/UI, reglas de trabajo 
 - [x] Prototipo UX/UI navegable
 - [x] Issues por tarea de implementación
 
-Retrospectiva Inception| [./Retrospectiva-W3-inception]
+Retrospectiva Inception (./Retrospectiva-W3-inception)
 
 
 ---
