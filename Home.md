@@ -52,6 +52,9 @@ Planeación del proyecto, backlog de producto, diseño UX/UI, reglas de trabajo 
 - [x] Prototipo UX/UI navegable
 - [x] Issues por tarea de implementación
 
+Retrospectiva Inception| [Retrospectiva-W3-inception](https://github.com/TheSoftwareDesignLab/Retrospectiva-W3-inception)
+
+
 ---
 
 ### [Sprint 1](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Sprint-1) · Semanas 3–4 · 8 story points
