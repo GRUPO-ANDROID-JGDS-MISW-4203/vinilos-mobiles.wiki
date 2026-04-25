@@ -15,7 +15,7 @@
 | Service Adapter/API | Evidencia (`network/VinylsApiService.kt`) | Evidencia (`network/VinylsApiService.kt`) | Sin evidencia clara |
 | HU01 UI | Evidencia (`ui/albums/AlbumsFragment.kt`, `AlbumAdapter.kt`) | Evidencia | Implementacion basica UI |
 | HU02 UI | Parcial | Evidencia (`AlbumDetailFragment.kt`, `TrackAdapter.kt`) | Parcial |
-| Pruebas automatizadas | Evidencia androidTest (`AlbumsFragmentTest.kt`) | Evidencia androidTest (`AlbumsFragmentTest.kt`) | Sin evidencia androidTest |
+| Pruebas automatizadas | Evidencia androidTest (`AlbumsFragmentTest.kt`) | Evidencia androidTest (`AlbumsFragmentTest.kt`, `AlbumDetailFragmentTest.kt`) | Sin evidencia androidTest |
 
 ## Brechas frente a rubricas
 
