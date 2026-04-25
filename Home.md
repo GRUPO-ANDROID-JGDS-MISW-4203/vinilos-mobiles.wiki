@@ -1,4 +1,4 @@
-# Vinilos App Nativa Android - Wiki
+# Vinilos App Nativa Android - Wiki del proyecto (HOME)
 
 Aplicacion movil nativa Android para la plataforma **Vinilos**, desarrollada en **Kotlin** como parte del curso de Ingenieria de Software para Aplicaciones Moviles de la Maestria en Ingenieria de Software (MISO) - Universidad de los Andes.
 
@@ -90,10 +90,66 @@ Detalle de coleccionista y operaciones de escritura. Pruebas de accesibilidad, c
 
 ---
 
+## Backlog
+
+Ver detalle de historias por iteracion en:
+
+- [Inception](./Inception.md)
+- [Sprint 1](./Sprint-1.md)
+- [Sprint 2](./Sprint-2.md)
+- [Sprint 3](./Sprint-3.md)
+
+## Backlog del MVP
+
+| ID | Historia de usuario | Story points | Sprint | Responsables |
+|---|---|---:|---|---|
+| HU01 | Consultar catalogo de albumes | 3 | Sprint 1 | Giovanny Canasto |
+| HU02 | Consultar la informacion detallada de un album | 5 | Sprint 1 | Juan Carlos Lopez |
+| HU03 | Consultar el listado de artistas | 3 | Sprint 2 | Santiago Guerrero |
+| HU04 | Consultar la informacion detallada de un artista | 5 | Sprint 2 | David Cabarcas |
+| HU05 | Consultar listado de coleccionistas | 5 | Sprint 2 | Giovanny Canasto |
+| HU06 | Consultar la informacion detallada de coleccionista | 5 | Sprint 3 | Juan Carlos Lopez |
+| HU07 | Crear un album | 5 | Sprint 3 | Santiago Guerrero |
+| HU08 | Asociar tracks con un album | 8 | Sprint 3 | David Cabarcas |
+| **Total** |  | **34** |  |  |
+
+### Criterio de estimacion
+
+Se uso la secuencia de Fibonacci (1, 2, 3, 5, 8), considerando complejidad tecnica, dependencias de backend, volumen UI y esfuerzo de pruebas.
+
+### Distribucion por sprint
+
+- Sprint 1: HU01 (3) + HU02 (5) = 8
+- Sprint 2: HU03 (3) + HU04 (5) + HU05 (5) = 13
+- Sprint 3: HU06 (5) + HU07 (5) + HU08 (8) = 18
+
+---
+
 ## Arquitectura y trazabilidad
 
 - [Arquitectura](./Arquitectura.md)
 - [Trazabilidad HU01-HU02](./HU01-HU02-Trace.md)
+
+---
+
+## Evidencias legacy (Wiki GitHub original)
+
+Estos enlaces se conservan para mantener trazabilidad completa con la documentacion historica del equipo:
+
+- [Inception (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Inception)
+- [Sprint 1 (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Sprint-1)
+- [Sprint 2 (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Sprint-2)
+- [Sprint 3 (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Sprint-3)
+- [BackLog (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/BackLog)
+- [ReglasTrabajo (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/ReglasTrabajo)
+- [Arquitectura (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Arquitectura)
+- [User Story Map (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/User-Story-Map)
+- [Acta Semana 1 (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Acta-Semana-1)
+
+### Evidencias visuales historicas
+
+![Avance inception](https://github.com/user-attachments/assets/b30e24a6-dd66-4947-993b-dfb8d81cf8f0)
+![User story map](https://github.com/user-attachments/assets/c8d35ab8-884a-4301-80a5-0d7d652696d0)
 
 ---
 
