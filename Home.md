@@ -132,21 +132,7 @@ Se uso la secuencia de Fibonacci (1, 2, 3, 5, 8), considerando complejidad tecni
 
 ---
 
-## Evidencias legacy (Wiki GitHub original)
-
-Estos enlaces se conservan para mantener trazabilidad completa con la documentacion historica del equipo:
-
-- [Inception (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Inception)
-- [Sprint 1 (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Sprint-1)
-- [Sprint 2 (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Sprint-2)
-- [Sprint 3 (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Sprint-3)
-- [BackLog (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/BackLog)
-- [ReglasTrabajo (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/ReglasTrabajo)
-- [Arquitectura (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Arquitectura)
-- [User Story Map (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/User-Story-Map)
-- [Acta Semana 1 (legacy)](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/wiki/Acta-Semana-1)
-
-### Evidencias visuales historicas
+## Evidencias visuales historicas
 
 ![Avance inception](https://github.com/user-attachments/assets/b30e24a6-dd66-4947-993b-dfb8d81cf8f0)
 ![User story map](https://github.com/user-attachments/assets/c8d35ab8-884a-4301-80a5-0d7d652696d0)
