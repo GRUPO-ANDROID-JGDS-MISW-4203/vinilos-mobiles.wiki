@@ -160,24 +160,32 @@ Como usuario visitante quiero ver el detalle de un album para ampliar la informa
 
 ## Resultados de pruebas
 
-Estado actual documentado: pendiente de ejecucion formal y reporte consolidado para entrega.
+Fecha de ejecucion: 2026-04-25
 
 Estrategia y artefactos referenciados: [Documento de estrategia Sprint 1](https://uniandes-my.sharepoint.com/:w:/g/personal/d_cabarcasb_uniandes_edu_co/IQC_icqx1Wb5R5niKC__FU2rAQMqWx9edbwdMl2luhOxglU?e=IA4Snc)
 
-Plantilla sugerida de reporte:
+Resultados locales:
 
-- `./gradlew test`: PASS/FAIL
-- `./gradlew connectedAndroidTest`: PASS/FAIL
-- `./gradlew lint`: PASS/FAIL
+- `gradle assembleDebug`: PASS
+- `gradle test`: PASS
+- `gradle lint`: PASS
+- `gradle connectedAndroidTest`: PASS
+
+Cobertura HU02 automatizada en Espresso (agregada en rama HU02):
+
+- navegación catálogo -> detalle de álbum
+- visualización de datos principales del álbum
+- estado de loading en detalle
+- estado de error y opción de reintento
 
 ## APK y release
 
-- APK: generar con `./gradlew assembleDebug`.
+- APK: generado localmente con `gradle assembleDebug`.
 - Release: pendiente crear tag en `main` para version entregable.
 - Estado actual del criterio:
-  - APK disponible en repo: pendiente evidencia directa.
+  - APK disponible en repo: generado localmente, pendiente publicación en artefactos del sprint.
   - Tag release en `main`: pendiente.
-  - Codigo definitivo en `main`: pendiente integracion de HU01/HU02.
+  - Codigo definitivo en `main`: pendiente integración vía PR desde rama HU02.
 
 ## Evidencia de reuniones del sprint
 
