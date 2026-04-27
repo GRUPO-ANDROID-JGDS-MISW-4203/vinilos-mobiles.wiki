@@ -204,25 +204,18 @@ Cobertura HU02 automatizada en Espresso (agregada en rama HU02):
 
 ### Acta Semana 4
 
-**Fecha:** Pendiente confirmar  
-**Hora:** Pendiente confirmar  
+**Fecha:** 2026-04-20  
+**Hora:** 8:30 PM - 9:00 PM (GMT-5)  
 **Medio:** Meet / Slack  
-**Asistentes:** Pendiente confirmar
 
-**Objetivo sugerido:** seguimiento de cierre de Sprint 1, estado HU01/HU02, resultados de pruebas y plan de entrega.
+**Objetivo:** seguimiento de cierre de Sprint 1, estado HU01/HU02, resultados de pruebas y plan de entrega.
 
 **Decisiones:**
 - Validar estado final de HU01 y HU02 en rama objetivo.
 - Consolidar evidencia de pruebas ejecutadas (`test`, `connectedAndroidTest`, `lint`).
 - Confirmar evidencia de APK y estrategia de release/tag.
 
-**Evidencia (agregar link real):**
-- Grabacion semana 4: `PENDIENTE_LINK_SHAREPOINT_SEMANA_4`
-- Soporte adicional (acta/bitacora/capturas): `PENDIENTE_LINK_SOPORTE`
-
-**Estado criterio practicas agiles (Sprint 1):**
-- Semana 3: con evidencia.
-- Semana 4: estructura lista; pendiente reemplazar enlaces placeholder por links reales.
+**Evidencia:** [Grabación semana 4](https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQA44fm_y98NQooemL_17PsGAZqRZNEiSWly5c31GWHym5I?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=6IKdlI)
 
 ## Riesgos y acciones
 
