@@ -53,7 +53,7 @@ Planeacion del proyecto, backlog de producto, diseno UX/UI, reglas de trabajo y 
 - [x] Prototipo UX/UI navegable
 - [x] Issues por tarea de implementacion
 
-### [Sprint 1](./Sprint-1) - Semanas 3-4 - 8 story points
+### [Sprint 1](./Sprint‐1) - Semanas 3-4 - 8 story points
 
 Consulta del catalogo y detalle de albumes. Base de navegacion y consumo de la API.
 
