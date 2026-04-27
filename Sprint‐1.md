@@ -27,7 +27,7 @@ Implementar HU01 y HU02 con base en arquitectura MVVM, consumo de API REST y pru
 ### 2) Documentacion (5 pts)
 
 - Arquitectura disponible en [Arquitectura](./Arquitectura.md).
-- Estrategia de pruebas del sprint documentada en esta pagina.
+- Estrategia de pruebas del sprint documentada en esta pagina[Estrategia de pruebas](https://uniandes-my.sharepoint.com/:w:/g/personal/d_cabarcasb_uniandes_edu_co/IQC_icqx1Wb5R5niKC__FU2rAQMqWx9edbwdMl2luhOxglU?e=IA4Snc).
 - Orden de wiki por iteraciones: aplicado.
 
 ### 3) Diseno y construccion (40 pts)
