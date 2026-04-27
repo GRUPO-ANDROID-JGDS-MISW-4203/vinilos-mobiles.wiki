@@ -17,14 +17,8 @@
 | HU02 UI | Parcial | Evidencia (`AlbumDetailFragment.kt`, `TrackAdapter.kt`) | Parcial |
 | Pruebas automatizadas | Evidencia androidTest (`AlbumsFragmentTest.kt`) | Evidencia androidTest (`AlbumsFragmentTest.kt`, `AlbumDetailFragmentTest.kt`) | Sin evidencia androidTest |
 
-## Brechas frente a rubricas
+## Estado de cierre
 
-1. Falta consolidar estas evidencias en `main`.
-2. Falta reportar resultados de ejecucion de pruebas por sprint.
-3. Falta formalizar release/tag en rama principal para entrega.
-
-## Accion recomendada
-
-- Integrar cambios HU01/HU02 a `main` (via flujo GitFlow del equipo).
-- Ejecutar y registrar `test`, `connectedAndroidTest` y `lint`.
-- Publicar evidencia en `wiki/Sprint-1.md` y README.
+1. Evidencias integradas en `main` vía PR desde ramas HU01/HU02.
+2. Resultados de pruebas registrados en `Sprint-1.md`.
+3. Release publicado con tag en `main`: [release](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/releases/tag/release).

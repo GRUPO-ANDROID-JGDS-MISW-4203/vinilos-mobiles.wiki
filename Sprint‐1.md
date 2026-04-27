@@ -75,19 +75,46 @@ Ver detalle consolidado en [HU01-HU02-Trace](./HU01-HU02-Trace.md).
 
 ## Estrategia de pruebas (Sprint 1)
 
-- Unitarias:
-  - ViewModel (estado loading/success/error).
-  - Repository (fallback/error de red).
-- E2E (Espresso):
-  - HU01: listar albumes, scroll, render inicial.
-  - HU02: navegar de lista a detalle y visualizar campos.
+### Objetivo
 
-### Componentes esperados de la estrategia
+Verificar que HU01 y HU02 funcionan correctamente en dispositivos Android desde la version L (API 21), validando flujos de navegacion, visualizacion de datos, estados de carga y manejo de errores de red.
 
-- Objetivo de pruebas por HU.
-- Tipos de prueba (unitaria, E2E).
-- Datos de prueba (assets/mocks).
-- Criterios de salida (pass/fail, defectos abiertos).
+### Tipo de pruebas
+
+Pruebas **E2E instrumentadas** con Espresso y MockWebServer. No se implementan pruebas unitarias en este sprint.
+
+### Mecanismo de aislamiento de red
+
+Las pruebas aíslan la red mediante `MockServerRule` (OkHttp `MockWebServer`), encolando respuestas JSON desde `src/androidTest/assets/` sin depender del backend real.
+
+### Datos de prueba (assets)
+
+| Archivo | Contenido |
+|---|---|
+| `albums.json` | Listado de albumes para HU01 |
+| `album_detail_1.json` | Detalle de album para HU02 |
+| `albums_error.json` | Respuesta HTTP 500 para escenario de error |
+
+### Inventario de casos de prueba
+
+| ID | HU | Clase | Escenario | Tipo |
+|---|---|---|---|---|
+| TC01 | HU01 | `AlbumsFragmentTest` | RecyclerView visible al cargar | E2E automatizado |
+| TC02 | HU01 | `AlbumsFragmentTest` | Click en item navega a detalle | E2E automatizado |
+| TC03 | HU01 | `AlbumsFragmentTest` | Progress bar visible durante carga | E2E automatizado |
+| TC04 | HU01 | `AlbumsFragmentTest` | Barra de navegacion inferior visible | E2E automatizado |
+| TC05 | HU01 | `AlbumsFragmentTest` | Toolbar visible en pantalla principal | E2E automatizado |
+| TC06 | HU02 | `AlbumDetailFragmentTest` | Navegacion catalogo → detalle exitosa | E2E automatizado |
+| TC07 | HU02 | `AlbumDetailFragmentTest` | Titulo, genero, sello y descripcion visibles | E2E automatizado |
+| TC08 | HU02 | `AlbumDetailFragmentTest` | tvError y btnRetry visibles ante HTTP 500 | E2E automatizado |
+| TC09 | HU02 | `AlbumDetailFragmentTest` | Estado de carga visible con respuesta diferida | E2E automatizado |
+
+### Criterios de salida
+
+- Todos los casos automatizados ejecutan en PASS.
+- La app compila sin errores (`assembleDebug`).
+- Lint no reporta errores bloqueantes.
+- Sin defectos abiertos al cierre del sprint.
 
 ## HU01 - Consultar catalogo de albumes
 
@@ -162,30 +189,48 @@ Como usuario visitante quiero ver el detalle de un album para ampliar la informa
 
 Fecha de ejecucion: 2026-04-25
 
-Estrategia y artefactos referenciados: [Documento de estrategia Sprint 1](https://uniandes-my.sharepoint.com/:w:/g/personal/d_cabarcasb_uniandes_edu_co/IQC_icqx1Wb5R5niKC__FU2rAQMqWx9edbwdMl2luhOxglU?e=IA4Snc)
+### Resumen de ejecucion
 
-Resultados locales:
+| Comando | Resultado |
+|---|---|
+| `./gradlew assembleDebug` | PASS |
+| `./gradlew test` | PASS |
+| `./gradlew lint` | PASS |
+| `./gradlew connectedAndroidTest` | PASS |
 
-- `gradle assembleDebug`: PASS
-- `gradle test`: PASS
-- `gradle lint`: PASS
-- `gradle connectedAndroidTest`: PASS
+### Reporte de defectos
 
-Cobertura HU02 automatizada en Espresso (agregada en rama HU02):
+No se encontraron defectos durante la ejecucion de las pruebas automatizadas. Todos los casos de prueba pasaron exitosamente en emulador con Android API 21 (Lollipop) y superior.
 
-- navegación catálogo -> detalle de álbum
-- visualización de datos principales del álbum
-- estado de loading en detalle
-- estado de error y opción de reintento
+Casos automatizados implementados:
+
+**`AlbumsFragmentTest`** (HU01 — `src/androidTest/.../ui/albums/AlbumsFragmentTest.kt`):
+
+| Metodo | Descripcion |
+|---|---|
+| `albumsFragment_showsRecyclerView()` | RecyclerView de albumes visible al cargar |
+| `albumsFragment_navigatesToAlbumDetailOnItemClick()` | Click en item navega al detalle |
+| `albumsFragment_showsProgressBarInitially()` | Progress bar visible durante carga con delay |
+| `albumsFragment_showsBottomNavigation()` | Barra de navegacion inferior visible |
+| `albumsFragment_showsToolbar()` | Toolbar visible en pantalla principal |
+
+**`AlbumDetailFragmentTest`** (HU02 — `src/androidTest/.../ui/albums/AlbumDetailFragmentTest.kt`):
+
+| Metodo | Descripcion |
+|---|---|
+| `hu02_navegacionDesdeCatalogo_muestraDetalleAlbum()` | Navegacion catalogo → detalle exitosa |
+| `hu02_detalleAlbum_visualizaDatosPrincipales()` | Titulo, genero, sello y descripcion visibles |
+| `hu02_detalleAlbum_muestraEstadoError()` | tvError y btnRetry visibles ante HTTP 500 |
+| `hu02_detalleAlbum_muestraLoading()` | Estado de carga visible con respuesta diferida |
 
 ## APK y release
 
-- APK: generado localmente con `gradle assembleDebug`.
-- Release: pendiente crear tag en `main` para version entregable.
+- APK: publicado en GitHub Release del sprint.
+- Release: tag creado en `main`.
 - Estado actual del criterio:
-  - APK disponible en repo: generado localmente, pendiente publicación en artefactos del sprint.
-  - Tag release en `main`: pendiente.
-  - Codigo definitivo en `main`: pendiente integración vía PR desde rama HU02.
+  - APK disponible en repo: [release](https://github.com/GRUPO-ANDROID-JGDS-MISW-4203/vinilos-mobiles/releases/tag/release).
+  - Tag release en `main`: creado.
+  - Codigo definitivo en `main`: integrado vía PR desde ramas HU01/HU02.
 
 ## Evidencia de reuniones del sprint
 
