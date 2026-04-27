@@ -39,7 +39,7 @@ Aplicacion movil nativa Android para la plataforma **Vinilos**, desarrollada en 
 
 ## Secciones del proyecto
 
-### [Inception](./Inception.md) - Semanas 1-2
+### [Inception](./Inception) - Semanas 1-2
 
 Planeacion del proyecto, backlog de producto, diseno UX/UI, reglas de trabajo y configuracion del repositorio.
 
