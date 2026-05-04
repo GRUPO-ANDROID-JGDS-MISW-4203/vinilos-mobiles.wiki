@@ -185,7 +185,26 @@ Pendiente consolidar resultados en formato:
 - APK del sprint: pendiente documentar enlace o ruta de artefacto.
 - Tag release: pendiente cuando se cierre iteracion.
 
-## Riesgos y acciones
+
+## Evidencia de reuniones del sprint
+Acta Semana 5
+- Fecha: 2026-04-27
+- Hora: 8:30 PM - 9:00 PM (GMT-5)
+- Medio: Meet / Slack
+- Objetivo: organizar tareas de Sprint 2
+
+- Decisiones:
+
+- Asignar desarrollo HU03, HU04 y HU05.
+- Asignar pruebas HU03, HU04 y HU05.
+- Evidencia: [Grabacion semana 5](https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQAWTQNIFxU7TaI2AVkFrv73AQ7IjxkZnTLZl5F_-RyviXM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=pkNeYJ)
+
+ Acta Semana 6
+- Fecha: 2026-05-04
+- Hora: 8:30 PM - 9:00 PM (GMT-5)
+- Medio: Meet / Slack
+
+- Objetivo: Pendiente
 
 - Riesgo: no consolidar evidencia de resultados de prueba por HU.
 - Accion: publicar matriz HU -> caso automatizado -> resultado.
