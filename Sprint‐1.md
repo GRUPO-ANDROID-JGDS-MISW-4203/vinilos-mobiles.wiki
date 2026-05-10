@@ -266,3 +266,17 @@ Casos automatizados implementados:
 
 - Riesgo: divergencia entre arquitectura documentada y codigo en rama principal.
 - Accion: integrar avances HU01/HU02 y publicar evidencia de pruebas por sprint.
+
+# Acuerdos y Retrospectiva Sprint1
+<img width="1044" alt="image" src="https://github.com/user-attachments/assets/0ed91d5b-a75b-4af8-a3db-29d26e03519f" />
+<img width="1033" alt="image" src="https://github.com/user-attachments/assets/d3b85b61-f025-4d5a-b313-34ccb73d388e" />
+
+**Compromisos del Equipo**
+Nos comprometemos a mantener una comunicación clara, respetando los tiempos asignados y solicitando colaboración de forma oportuna; en especial, notificaremos al grupo si enfrentamos un bloqueo de más de 2 horas. Asimismo, acordamos validar las dudas antes de desarrollar, actualizar el progreso de las tareas continuamente y respetar el esquema de GitFlow para mantener nuestro repositorio limpio.
+
+**Acciones de Mejora**
+Para el siguiente sprint, implementaremos dos acciones principales con seguimiento semanal: primero, la consolidación de nuestro flujo DevOps asegurando el uso correcto de ramas, Pull Requests y releases; segundo, una comunicación de valor donde informaremos el estado real de las tareas para tomar decisiones de entrega más acertadas.
+
+**Resultados de la Retrospectiva**
+Decidimos conservar nuestras fortalezas, como el trabajo colaborativo y la buena distribución de tareas. Por el contrario, dejaremos de trabajar "a la carrera", evitaremos dejar pendientes para última hora y dejaremos de omitir comentarios o alertas de SonarQube. Para madurar técnicamente, haremos más pruebas unitarias, revisiones de código y sincronizaciones constantes con la rama principal. Finalmente, empezaremos a gestionar nuestra deuda técnica y a documentar mejor el proyecto mediante guías de usuario y vistas de arquitectura.
+
