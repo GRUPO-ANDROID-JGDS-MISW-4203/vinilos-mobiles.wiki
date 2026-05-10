@@ -168,24 +168,116 @@ Extender la aplicacion con HU03, HU04 y HU05 manteniendo consistencia arquitecto
 
 | HU | Semana 1 | Semana 2 |
 |---|---|---|
-| HU03 | Pendiente | Pendiente |
-| HU04 | Pendiente | Pendiente |
-| HU05 | Pendiente | Pendiente |
+| HU03 | Completada | Completada |
+| HU04 | Completada | Completada |
+| HU05 | Completada | Completada |
+
+---
+
+## Manejo de recursos (requisito iteracion 2)
+
+### Tecnicas aplicadas por HU
+
+| Tecnica | HU aplicada | Detalle |
+|---------|------------|---------|
+| Corrutinas (`viewModelScope.launch`) | HU01–HU05 | Todas las llamadas de red corren en hilo IO, nunca en el hilo principal. Evita ANRs. |
+| Cache en memoria | HU05 (CollectorRepository) | Lista de coleccionistas se guarda en `var cache: List<Collector>?`. Segunda visita no hace peticion de red. |
+| `ListAdapter` + `DiffUtil` | HU03, HU05 | `ArtistAdapter` y `CollectorAdapter` usan `DiffUtil.ItemCallback` para actualizar solo los items que cambian, reduciendo re-renders. |
+| Glide para imagenes | HU03, HU04 | Carga asincrona con placeholder y cache de disco/memoria integrados. |
+| View Binding con null en `onDestroyView` | HU01–HU05 | `_b = null` en cada fragment libera la referencia al binding evitando memory leaks. |
+| DTO + Mapper | HU03, HU04 | `ArtistDto` separa el modelo de red del modelo de dominio. El mapper `toArtist()` hace la transformacion fuera del hilo principal. |
+
+### Problemas de rendimiento identificados (pendientes de fix)
+
+| Problema | Archivo | Impacto | Herramienta de deteccion |
+|----------|---------|---------|--------------------------|
+| `NetworkModule.api` recrea `OkHttpClient` y `Retrofit` en cada llamada | `NetworkModule.kt` | Memory overhead — multiples instancias vivas en heap | Android Studio Memory Profiler |
+| `getAlbumsByArtist()` descarga todos los albums para filtrar en cliente | `ArtistRepository.kt` | Peticion de red innecesaria en cada visita al detalle de artista | Network Inspector |
+| Sin cache en `ArtistRepository` | `ArtistRepository.kt` | Cada navegacion a lista/detalle de artista genera una peticion nueva | Network Inspector |
+| `Log.d()` con datos en produccion (4 ocurrencias) | `ArtistRepository.kt`, `ArtistDetailFragment.kt` | CPU overhead por concatenacion de strings; expone datos en logcat | SonarQube Security Hotspot |
+| `HttpLoggingInterceptor.Level.BODY` sin condicion de debug | `NetworkModule.kt` | Serializa y loggea el cuerpo completo de cada respuesta HTTP en produccion | SonarQube / Lint |
+
+---
+
+## Analisis estatico con SonarQube
+
+### Configuracion
+
+- **Herramienta:** SonarQube Community (instancia local `http://localhost:9000`)
+- **Plugin Gradle:** `org.sonarqube` version `3.5.0.2730`
+- **Comando de analisis:**
+
+```bash
+JAVA_HOME="C:/Program Files/Android/Android Studio/jbr" ./gradlew sonar \
+  -Dsonar.projectKey=vinilos-mobiles \
+  -Dsonar.host.url=http://localhost:9000 \
+  -Dsonar.login=<token> \
+  -Dsonar.projectName=vinilos-mobiles
+```
+
+### Metricas generales obtenidas
+
+| Metrica | Valor | Estado |
+|---------|-------|--------|
+| Bugs | 0 | ✅ |
+| Vulnerabilidades | 0 | ✅ |
+| Code Smells | 2 | ⚠️ |
+| Security Hotspots | 2 | 🔴 Revisar |
+| Cobertura de tests | 0.0 % | ❌ Pendiente |
+| Duplicacion de codigo | 0.0 % | ✅ |
+
+### Code Smells detectados y corregidos
+
+| Severidad | Regla | Archivo | Linea | Descripcion | Estado |
+|-----------|-------|---------|-------|-------------|--------|
+| MAJOR | `kotlin:S1172` | `CollectorsFragment.kt` | 32 | Parametro lambda `collector` sin usar — reemplazar por `_` | ✅ Corregido |
+| MINOR | `kotlin:S1128` | `CollectorsFragment.kt` | 8 | Import `androidx.navigation.fragment.findNavController` no usado | ✅ Corregido |
+
+**Detalle del fix aplicado** (rama `fix/sonar-code-smells-collectors`):
+
+```kotlin
+// ANTES — parametro sin usar y import innecesario
+import androidx.navigation.fragment.findNavController  // ← eliminado
+
+adapter = CollectorAdapter { collector ->  // ← 'collector' nunca se usa
+    // navegacion comentada
+}
+
+// DESPUES — correcto
+adapter = CollectorAdapter { _ ->  // ← '_' indica parametro ignorado intencionalmente
+    // navegacion comentada — se activara en HU06
+}
+```
+
+### Security Hotspots detectados
+
+| Probabilidad | Regla | Archivo | Linea | Descripcion | Decision |
+|-------------|-------|---------|-------|-------------|----------|
+| LOW | `kotlin:S6291` | `UserRole.kt` | 17 | `SharedPreferences` sin cifrado | Won't Fix — solo almacena rol de UI, no datos sensibles |
+| LOW | `kotlin:S6291` | `UserRole.kt` | 23 | `SharedPreferences` sin cifrado | Won't Fix — solo almacena rol de UI, no datos sensibles |
+
+**Justificacion Won't Fix:** `RoleManager` persiste unicamente el rol de navegacion (`VISITANTE` / `COLECCIONISTA`). No almacena credenciales, datos personales ni informacion sensible. El uso de `EncryptedSharedPreferences` no aporta valor de seguridad en este contexto.
+
+---
 
 ## Resultados de pruebas
 
-Pendiente consolidar resultados en formato:
-
-- `./gradlew test`: PASS/FAIL
-- `./gradlew connectedAndroidTest`: PASS/FAIL
-- `./gradlew lint`: PASS/FAIL
+| Comando | Resultado |
+|---------|-----------|
+| `./gradlew testDebugUnitTest` | Pendiente evidencia |
+| `./gradlew connectedAndroidTest` | Pendiente evidencia |
+| `./gradlew sonar` | ✅ BUILD SUCCESSFUL — 2 code smells, 2 hotspots |
 
 ## APK y release
 
 - APK del sprint: pendiente documentar enlace o ruta de artefacto.
-- Tag release: pendiente cuando se cierre iteracion.
+- Tag release: pendiente cuando se cierre la iteracion.
 
 ## Riesgos y acciones
 
-- Riesgo: no consolidar evidencia de resultados de prueba por HU.
-- Accion: publicar matriz HU -> caso automatizado -> resultado.
+| Riesgo | Accion |
+|--------|--------|
+| Cobertura de tests en 0% en SonarQube | Ejecutar `testDebugUnitTest` antes del analisis sonar |
+| `NetworkModule` sin singleton genera overhead de memoria | Fix pendiente: convertir `api` a `by lazy {}` |
+| Peticion de red completa para filtrar albums por artista | Fix pendiente: agregar cache en `ArtistRepository` |
+| `Log.d()` en produccion en `ArtistRepository` y `ArtistDetailFragment` | Fix pendiente: envolver en `if (BuildConfig.DEBUG)` |
