@@ -346,12 +346,140 @@ adapter = CollectorAdapter { _ ->  // ← '_' indica parametro ignorado intencio
 
 ---
 
+## Suite de pruebas unitarias
+
+Rama: `feat/e2e-hu04-hu05` — commit `f466ff5`
+
+Comando ejecutado:
+
+```bash
+JAVA_HOME="C:/Program Files/Android/Android Studio/jbr" \
+  ./gradlew testDebugUnitTest --no-daemon
+```
+
+Resultado: **BUILD SUCCESSFUL — 29 tests, 0 failures, 0 errors**
+
+### Distribucion de pruebas unitarias
+
+| Clase de test | Tests | Capa | HU cubierta |
+|---------------|------:|------|------------|
+| `AlbumRepositoryTest` | 3 | Repository | HU01, HU02 |
+| `AlbumViewModelTest` | 5 | ViewModel | HU01, HU02 |
+| `ArtistRepositoryTest` | 8 | Repository | HU03, HU04 |
+| `ArtistViewModelTest` | 7 | ViewModel | HU03, HU04 |
+| `CollectorRepositoryTest` | 6 | Repository | HU05 |
+| `CollectorViewModelTest` | 6 | ViewModel | HU05 |
+| **Total** | **29** | | HU01–HU05 |
+
+### Casos cubiertos por clase
+
+#### `ArtistRepositoryTest` (8 pruebas)
+
+| Test | Escenario |
+|------|-----------|
+| `getArtists_returnsMappedArtistsFromApi` | Mapeo correcto de `ArtistDto` a modelo de dominio |
+| `getArtists_secondCall_returnsCachedResult` | Segunda llamada usa cache — API llamada solo 1 vez |
+| `getArtists_afterClearCache_callsApiAgain` | `clearCache()` fuerza nueva peticion a la API |
+| `getArtist_returnsMappedArtist` | Mapeo de artista individual con `ArtistDateType` correcto |
+| `getArtist_secondCallSameId_returnsCached` | Detalle de artista cacheado por id |
+| `getAlbumsByArtist_filtraAlbumsPorNombreDeArtista` | Filtra correctamente albums por nombre de interprete |
+| `getAlbumsByArtist_segundaLlamada_reutilizaCacheDeAlbums` | Catalogo de albums descargado solo una vez |
+| `getAlbumsByArtist_devuelveListaVacia_cuandoNoHayCoincidencias` | Lista vacia si artista no tiene albums |
+
+#### `ArtistViewModelTest` (7 pruebas)
+
+| Test | Escenario |
+|------|-----------|
+| `refresh_whenRepositorySucceeds_publishesArtists` | Lista publicada en LiveData al exito |
+| `refresh_whenRepositoryFails_publishesErrorAndEmptyList` | Error publicado, lista vacia |
+| `refresh_setsLoadingTrueDuringFetch` | `isLoading` transita por `true` durante la carga |
+| `fetchArtistDetail_whenSucceeds_publishesArtist` | Detalle de artista publicado |
+| `fetchArtistDetail_whenFails_publishesError` | Error publicado al fallar el detalle |
+| `fetchArtistAlbums_whenSucceeds_publishesFilteredAlbums` | Albums filtrados publicados correctamente |
+| `fetchArtistAlbums_whenFails_publishesEmptyList` | Lista vacia al fallar la carga de albums |
+
+#### `CollectorRepositoryTest` (6 pruebas)
+
+| Test | Escenario |
+|------|-----------|
+| `getCollectors_returnsCollectorsFromApi` | Lista de coleccionistas obtenida de la API |
+| `getCollectors_secondCall_returnsCachedResult` | Cache activo — API llamada solo 1 vez |
+| `getCollectors_afterClearCache_callsApiAgain` | `clearCache()` invalida el cache |
+| `getCollector_whenInCache_returnsCachedCollector` | Coleccionista recuperado del cache de lista |
+| `getCollector_whenNotInCache_fetchesFromApi` | Fetch directo si no esta en cache |
+| `getCollectors_whenApiReturnsEmpty_returnsEmptyList` | Lista vacia manejada sin error |
+
+#### `CollectorViewModelTest` (6 pruebas)
+
+| Test | Escenario |
+|------|-----------|
+| `fetchCollectors_whenSucceeds_publishesCollectorList` | Lista publicada con datos correctos |
+| `fetchCollectors_whenFails_publishesErrorMessage` | Mensaje de error publicado en LiveData |
+| `fetchCollectors_setsLoadingTrueDuringFetch` | `isLoading` transita por `true` durante la carga |
+| `fetchCollector_whenSucceeds_publishesCollector` | Coleccionista individual publicado |
+| `fetchCollector_whenFails_publishesError` | Error publicado al fallar el detalle |
+| `refresh_limpiaCacheYRecargaListado` | `refresh()` invalida cache y llama a la API dos veces |
+
+### Patron de pruebas aplicado
+
+Todas las pruebas unitarias usan `FakeVinylsApiService` — una implementacion en memoria de `VinylsApiService` que no hace llamadas de red reales:
+
+```kotlin
+// Patron comun en todos los test de ViewModel y Repository
+val viewModel = CollectorViewModel(
+    CollectorRepository { FakeVinylsApiService(collectors = fakeCollectors()) }
+)
+```
+
+- `InstantTaskExecutorRule` — ejecuta operaciones `LiveData` sincronamente.
+- `StandardTestDispatcher` + `Dispatchers.setMain` — controla la ejecucion de corrutinas.
+- `advanceUntilIdle()` — avanza el scheduler hasta que todas las corrutinas terminan.
+- `observeForever` + lista de estados — verifica transiciones de `isLoading`.
+
+---
+
+## Suite de pruebas E2E (Espresso + MockWebServer)
+
+Rama: `feat/e2e-hu04-hu05` — commit `d632892`
+
+| Clase de test | Tests | HU |
+|---------------|------:|----|
+| `AlbumsFragmentTest` | 5 | HU01 |
+| `AlbumDetailFragmentTest` | 5 | HU02 |
+| `ArtistsFragmentTest` | 4 | HU03 |
+| `ArtistDetailFragmentTest` | 5 | HU04 |
+| `CollectorsFragmentTest` | 6 | HU05 |
+| **Total** | **25** | HU01–HU05 |
+
+#### `ArtistDetailFragmentTest` (HU04 — 5 pruebas)
+
+| Test | Escenario |
+|------|-----------|
+| `hu04_navegacionDesdeListado_muestraDetalleArtista` | Navegar desde lista muestra pantalla de detalle |
+| `hu04_detalleArtista_visualizaNombreYBiografia` | Nombre y biografia visibles en detalle |
+| `hu04_detalleArtista_muestraAlbumsDelArtista` | Albums del artista visibles en la lista |
+| `hu04_detalleArtista_muestraEstadoError` | Estado de error mostrado al fallar la red |
+| `hu04_detalleArtista_muestraLoadingYLuegoContenido` | Indicador de carga reemplazado por contenido |
+
+#### `CollectorsFragmentTest` (HU05 — 6 pruebas)
+
+| Test | Escenario |
+|------|-----------|
+| `hu05_collectorsFragment_showsCollectorList` | Lista de coleccionistas visible |
+| `hu05_collectorsFragment_showsCollectorNames` | Nombres de coleccionistas mostrados correctamente |
+| `hu05_collectorsFragment_showsCollectorEmails` | Emails de coleccionistas visibles |
+| `hu05_collectorsFragment_showsLoadingThenList` | Loading mostrado y luego reemplazado por lista |
+| `hu05_collectorsFragment_showsErrorWhenServiceFails` | Mensaje de error mostrado al fallar el servidor |
+| `hu05_collectorsFragment_retryButtonReloadsData` | Boton de reintento recarga los datos |
+
+---
+
 ## Resultados de pruebas
 
 | Comando | Resultado |
 |---------|-----------|
-| `./gradlew testDebugUnitTest` | Pendiente evidencia |
-| `./gradlew connectedAndroidTest` | Pendiente evidencia |
+| `./gradlew testDebugUnitTest` | ✅ BUILD SUCCESSFUL — **29 tests, 0 failures** |
+| `./gradlew connectedAndroidTest` | Pendiente ejecucion en dispositivo fisico |
 | `./gradlew sonar` | ✅ BUILD SUCCESSFUL — 2 code smells, 2 hotspots |
 
 ## APK y release
@@ -386,4 +514,4 @@ Acta Semana 5
 | `HttpLoggingInterceptor.Level.BODY` en produccion | Cambiado a `Level.BASIC` en debug / `Level.NONE` en release | ✅ Resuelto |
 | Sin cache en `ArtistRepository` | Cache agregado en `getArtists()`, `getArtist()` y `getAlbumsByArtist()` | ✅ Resuelto |
 | `Log.d()` en produccion en `ArtistRepository` y `ArtistDetailFragment` | Eliminados en rama `fix/artist-repository-cache` | ✅ Resuelto |
-| Cobertura de tests en 0% en SonarQube | Ejecutar `testDebugUnitTest` antes del analisis sonar | ⏳ Pendiente |
+| Cobertura de tests en 0% en SonarQube | 29 pruebas unitarias implementadas y en verde; ejecutar `testDebugUnitTest` + `sonar` juntos para reportar cobertura | ✅ Tests listos — sonar pendiente re-ejecutar |
