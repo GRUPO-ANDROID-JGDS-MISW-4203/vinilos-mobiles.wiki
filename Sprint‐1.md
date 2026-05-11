@@ -291,29 +291,6 @@ En Sprint 2 el equipo incremento el compromiso a **13 puntos** (HU03=3, HU04=5, 
 
 ---
 
-## Grafica de velocidad
-
-La grafica muestra los puntos de historia comprometidos y completados por sprint.
-
-```mermaid
-xychart-beta
-    title "Velocidad del equipo por sprint"
-    x-axis ["Sprint 1 (sem 3-4)", "Sprint 2 (sem 5-6)"]
-    y-axis "Story Points" 0 --> 15
-    bar [8, 13]
-    line [8, 13]
-```
-
-| Sprint | HU cubiertas | Puntos comprometidos | Puntos completados | Velocidad |
-|--------|-------------|--------------------:|------------------:|----------:|
-| Sprint 1 (sem 3-4) | HU01, HU02 | 8 | 8 | **8** |
-| Sprint 2 (sem 5-6) | HU03, HU04, HU05 | 13 | 13 | **13** |
-| **Promedio acumulado** | | | | **10.5** |
-
-> La velocidad aumento un **62 %** entre sprints al eliminar el costo de setup inicial de la arquitectura.
-
----
-
 ## Riesgos y acciones
 
 - Riesgo: divergencia entre arquitectura documentada y codigo en rama principal.
