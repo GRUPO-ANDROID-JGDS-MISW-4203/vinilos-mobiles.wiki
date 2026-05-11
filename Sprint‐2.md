@@ -187,15 +187,99 @@ Extender la aplicacion con HU03, HU04 y HU05 manteniendo consistencia arquitecto
 | View Binding con null en `onDestroyView` | HU01–HU05 | `_b = null` en cada fragment libera la referencia al binding evitando memory leaks. |
 | DTO + Mapper | HU03, HU04 | `ArtistDto` separa el modelo de red del modelo de dominio. El mapper `toArtist()` hace la transformacion fuera del hilo principal. |
 
-### Problemas de rendimiento identificados (pendientes de fix)
+### Problemas de rendimiento identificados y estado
 
-| Problema | Archivo | Impacto | Herramienta de deteccion |
-|----------|---------|---------|--------------------------|
-| `NetworkModule.api` recrea `OkHttpClient` y `Retrofit` en cada llamada | `NetworkModule.kt` | Memory overhead — multiples instancias vivas en heap | Android Studio Memory Profiler |
-| `getAlbumsByArtist()` descarga todos los albums para filtrar en cliente | `ArtistRepository.kt` | Peticion de red innecesaria en cada visita al detalle de artista | Network Inspector |
-| Sin cache en `ArtistRepository` | `ArtistRepository.kt` | Cada navegacion a lista/detalle de artista genera una peticion nueva | Network Inspector |
-| `Log.d()` con datos en produccion (4 ocurrencias) | `ArtistRepository.kt`, `ArtistDetailFragment.kt` | CPU overhead por concatenacion de strings; expone datos en logcat | SonarQube Security Hotspot |
-| `HttpLoggingInterceptor.Level.BODY` sin condicion de debug | `NetworkModule.kt` | Serializa y loggea el cuerpo completo de cada respuesta HTTP en produccion | SonarQube / Lint |
+| Problema | Archivo | Impacto | Herramienta | Estado |
+|----------|---------|---------|-------------|--------|
+| `NetworkModule.api` recrea `OkHttpClient` y `Retrofit` en cada llamada | `NetworkModule.kt` | Multiples instancias vivas en heap | Memory Profiler | ✅ Corregido |
+| `HttpLoggingInterceptor.Level.BODY` sin condicion de debug | `NetworkModule.kt` | Loggea cuerpo completo de cada respuesta en produccion | SonarQube / Lint | ✅ Corregido |
+| Sin cache en `ArtistRepository` | `ArtistRepository.kt` | Peticion de red en cada navegacion a lista/detalle de artista | Network Inspector | ✅ Corregido |
+| `getAlbumsByArtist()` descarga todos los albums para filtrar en cliente | `ArtistRepository.kt` | Peticion de red completa en cada visita al detalle de artista | Network Inspector | ✅ Corregido |
+| `Log.d()` con datos en produccion (4 ocurrencias) | `ArtistRepository.kt`, `ArtistDetailFragment.kt` | CPU overhead + expone datos en logcat | SonarQube | ✅ Corregido |
+
+### Microoptimizaciones aplicadas
+
+#### Fix A — NetworkModule singleton (`fix/network-module-singleton`)
+
+**Problema:** `val api: VinylsApiService get() { ... }` creaba una nueva instancia de `OkHttpClient` y `Retrofit` en cada acceso, generando objetos innecesarios en el heap.
+
+**Solucion:**
+
+```kotlin
+// ANTES — nueva instancia en cada llamada
+val api: VinylsApiService
+    get() {
+        val client = OkHttpClient.Builder()...build()   // nueva instancia
+        return Retrofit.Builder()...build().create(...) // nueva instancia
+    }
+
+// DESPUES — singleton con lazy, una sola instancia en toda la app
+private val client: OkHttpClient by lazy {
+    OkHttpClient.Builder()
+        .connectTimeout(30, TimeUnit.SECONDS)
+        .readTimeout(30, TimeUnit.SECONDS)
+        .addInterceptor(HttpLoggingInterceptor().apply {
+            level = if (BuildConfig.DEBUG) Level.BASIC else Level.NONE
+        })
+        .build()
+}
+
+private val productionApi: VinylsApiService by lazy { buildApi(DEFAULT_BASE_URL) }
+
+@Volatile private var testingApi: VinylsApiService? = null
+
+val api: VinylsApiService
+    get() = testingApi ?: productionApi  // tests usan testingApi, produccion usa productionApi
+```
+
+**Impacto:** Elimina overhead de memoria y CPU. `OkHttpClient` y `Retrofit` se crean una unica vez. Compatible con `MockServerRule` de los tests de integracion.
+
+**Cambio adicional:** `HttpLoggingInterceptor.Level.BODY` → `Level.BASIC` en debug y `Level.NONE` en release. Evita serializar el cuerpo completo de cada respuesta HTTP en produccion.
+
+---
+
+#### Fix B — Cache en `ArtistRepository` (`fix/artist-repository-cache`)
+
+**Problema 1:** `getArtists()` y `getArtist(id)` hacian una peticion de red nueva en cada navegacion.
+
+**Problema 2:** `getAlbumsByArtist()` descargaba **todo el catalogo de albums** via `GET /albums` para luego filtrar en cliente, en cada visita al detalle de artista.
+
+**Solucion:**
+
+```kotlin
+// Cache de lista de artistas
+private var cachedArtists: List<Artist>? = null
+
+// Cache por id para detalle
+private val artistCache = mutableMapOf<Int, Artist>()
+
+// Cache de albums — evita descargar todo el catalogo en cada consulta
+private var cachedAlbums: List<Album>? = null
+
+suspend fun getArtists(): List<Artist> {
+    return cachedArtists ?: apiProvider().getArtists()
+        .map { it.toArtist() }
+        .also { cachedArtists = it }  // guarda en cache
+}
+
+suspend fun getArtist(id: Int): Artist {
+    return artistCache[id] ?: apiProvider().getArtist(id)
+        .toArtist()
+        .also { artistCache[id] = it }  // guarda en cache por id
+}
+
+suspend fun getAlbumsByArtist(artistName: String): List<Album> {
+    // reutiliza cachedAlbums — solo descarga la primera vez
+    val albums = cachedAlbums ?: apiProvider().getAlbums().also { cachedAlbums = it }
+    return albums.filter { album ->
+        album.performers.any { it.name.trim().lowercase() == artistName.trim().lowercase() }
+    }
+}
+```
+
+**Impacto:** Segunda visita a lista/detalle de artista → 0 peticiones de red. Visita a detalle de artista con albums → maximo 1 peticion de red adicional (primera vez), luego usa cache.
+
+**Cambio adicional:** Eliminados 4 `Log.d()` de produccion en `ArtistRepository` y `ArtistDetailFragment` (detectados como Security Hotspot en SonarQube).
 
 ---
 
@@ -296,9 +380,10 @@ Acta Semana 5
 
 - Objetivo: Pendiente
 
-| Riesgo | Accion |
-|--------|--------|
-| Cobertura de tests en 0% en SonarQube | Ejecutar `testDebugUnitTest` antes del analisis sonar |
-| `NetworkModule` sin singleton genera overhead de memoria | Fix pendiente: convertir `api` a `by lazy {}` |
-| Peticion de red completa para filtrar albums por artista | Fix pendiente: agregar cache en `ArtistRepository` |
-| `Log.d()` en produccion en `ArtistRepository` y `ArtistDetailFragment` | Fix pendiente: envolver en `if (BuildConfig.DEBUG)` |
+| Riesgo | Accion | Estado |
+|--------|--------|--------|
+| `NetworkModule` sin singleton genera overhead de memoria | Convertido a `by lazy` en rama `fix/network-module-singleton` | ✅ Resuelto |
+| `HttpLoggingInterceptor.Level.BODY` en produccion | Cambiado a `Level.BASIC` en debug / `Level.NONE` en release | ✅ Resuelto |
+| Sin cache en `ArtistRepository` | Cache agregado en `getArtists()`, `getArtist()` y `getAlbumsByArtist()` | ✅ Resuelto |
+| `Log.d()` en produccion en `ArtistRepository` y `ArtistDetailFragment` | Eliminados en rama `fix/artist-repository-cache` | ✅ Resuelto |
+| Cobertura de tests en 0% en SonarQube | Ejecutar `testDebugUnitTest` antes del analisis sonar | ⏳ Pendiente |
