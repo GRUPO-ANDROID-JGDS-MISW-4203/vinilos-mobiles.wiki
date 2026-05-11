@@ -308,7 +308,7 @@ suspend fun getAlbumsByArtist(artistName: String): List<Album> {
 ---
 
 ## Analisis estatico con SonarQube
-<img width="1205" height="772" alt="image" src="https://github.com/user-attachments/assets/5ec9fb25-c071-49fd-bc74-85a443489215" />
+<img width="1205" alt="image" src="https://github.com/user-attachments/assets/5ec9fb25-c071-49fd-bc74-85a443489215" />
 
 
 ### Configuracion
