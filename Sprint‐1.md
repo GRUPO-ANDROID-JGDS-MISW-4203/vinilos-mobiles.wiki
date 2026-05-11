@@ -262,6 +262,58 @@ Casos automatizados implementados:
 
 **Evidencia:** [Grabación semana 4](https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQA44fm_y98NQooemL_17PsGAZqRZNEiSWly5c31GWHym5I?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=6IKdlI)
 
+## Reflexion sobre la estimacion de la iteracion 1
+
+### Compromisos vs entrega
+
+| HU | Historia | Puntos estimados | Puntos entregados | Estado |
+|----|----------|----------------:|------------------:|--------|
+| HU01 | Consultar catalogo de albumes | 3 | 3 | ✅ Completada |
+| HU02 | Consultar detalle de album | 5 | 5 | ✅ Completada |
+| **Total** | | **8** | **8** | **100 %** |
+
+### ¿Que tan precisas fueron las estimaciones?
+
+El equipo comprometio **8 puntos de historia** y entrego **8 puntos**, logrando una precision del 100 %. Sin embargo, esta exactitud no refleja necesariamente la facilidad del trabajo: HU02 presentó mayor complejidad de la esperada en el manejo de estados de carga y error, y parte del esfuerzo se absorbio ajustando la arquitectura base (configuracion de Retrofit, Navigation Component, ViewBinding) que no se habia estimado explicitamente.
+
+### Lecciones aprendidas de la estimacion
+
+| Leccion | Detalle |
+|---------|---------|
+| **Subestimar setup inicial** | La configuracion de la arquitectura base (Retrofit, Navigation, Room) consume tiempo que no se refleja en los puntos de una HU individual |
+| **HU tecnicas vs HU de negocio** | HU02 (detalle) era mas compleja que HU01 (lista) aunque la diferencia de 2 puntos parecia pequena |
+| **Pruebas no estimadas separadamente** | El esfuerzo de las pruebas E2E con MockWebServer se incluyo dentro de los puntos de cada HU, lo que genero presion al final del sprint |
+| **Velocidad de referencia establecida** | Con Sprint 1 completado, el equipo tiene una velocidad base de **8 puntos/sprint** para calibrar compromisos futuros |
+
+### Ajuste para Sprint 2
+
+En Sprint 2 el equipo incremento el compromiso a **13 puntos** (HU03=3, HU04=5, HU05=5) confiando en que la arquitectura base ya estaba consolidada. Este incremento resulto acertado: las tres HU se entregaron completas dentro del sprint.
+
+---
+
+## Grafica de velocidad
+
+La grafica muestra los puntos de historia comprometidos y completados por sprint.
+
+```mermaid
+xychart-beta
+    title "Velocidad del equipo por sprint"
+    x-axis ["Sprint 1 (sem 3-4)", "Sprint 2 (sem 5-6)"]
+    y-axis "Story Points" 0 --> 15
+    bar [8, 13]
+    line [8, 13]
+```
+
+| Sprint | HU cubiertas | Puntos comprometidos | Puntos completados | Velocidad |
+|--------|-------------|--------------------:|------------------:|----------:|
+| Sprint 1 (sem 3-4) | HU01, HU02 | 8 | 8 | **8** |
+| Sprint 2 (sem 5-6) | HU03, HU04, HU05 | 13 | 13 | **13** |
+| **Promedio acumulado** | | | | **10.5** |
+
+> La velocidad aumento un **62 %** entre sprints al eliminar el costo de setup inicial de la arquitectura.
+
+---
+
 ## Riesgos y acciones
 
 - Riesgo: divergencia entre arquitectura documentada y codigo en rama principal.
