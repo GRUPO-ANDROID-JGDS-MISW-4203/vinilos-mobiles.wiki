@@ -529,8 +529,7 @@ Acta Semana 5
 - Fecha: 2026-05-04
 - Hora: 8:30 PM - 9:00 PM (GMT-5)
 - Medio: Meet / Slack
-
-- Objetivo: Pendiente
+- Evidencia: [Grabacion semana 6](https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQDPrlA4x2FiQYgm78BuBJI0AU-huRcOCMnnznkLQ_bzWNk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=RIAfNH)
 
 | Riesgo | Accion | Estado |
 |--------|--------|--------|
