@@ -200,6 +200,8 @@ Extender la aplicacion con HU03, HU04 y HU05 manteniendo consistencia arquitecto
 ---
 
 ## Analisis estatico con SonarQube
+<img width="1205" height="772" alt="image" src="https://github.com/user-attachments/assets/5ec9fb25-c071-49fd-bc74-85a443489215" />
+
 
 ### Configuracion
 
