@@ -3,6 +3,7 @@
 ## Objetivo del sprint
 
 Extender la aplicacion con HU03, HU04 y HU05 manteniendo consistencia arquitectonica y cobertura de pruebas.
+[Reflexion de la Estimacion Iteracion 1](Sprint‐1#reflexion-sobre-la-estimacion-de-la-iteracion-1)
 
 ## Historias de usuario comprometidas
 
