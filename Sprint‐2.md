@@ -538,3 +538,10 @@ Acta Semana 5
 | Sin cache en `ArtistRepository` | Cache agregado en `getArtists()`, `getArtist()` y `getAlbumsByArtist()` | ✅ Resuelto |
 | `Log.d()` en produccion en `ArtistRepository` y `ArtistDetailFragment` | Eliminados en rama `fix/artist-repository-cache` | ✅ Resuelto |
 | Cobertura de tests en 0% en SonarQube | 29 pruebas unitarias implementadas y en verde; ejecutar `testDebugUnitTest` + `sonar` juntos para reportar cobertura | ✅ Tests listos — sonar pendiente re-ejecutar |
+
+# Acuerdos y Retrospectiva Sprint2
+
+<img width="1170" height="887" alt="retro 2" src="https://github.com/user-attachments/assets/c723c465-835a-4eab-b9d8-70f65f5dbe06" />
+<img width="1137" height="827" alt="retro 2 compr" src="https://github.com/user-attachments/assets/d6780861-869b-4655-8b87-5cebed21b7f7" />
+
+
