@@ -186,6 +186,21 @@ Pendiente consolidar resultados en formato:
 - APK final: pendiente consolidar artefacto de entrega.
 - Tag release final: pendiente en rama `main`.
 
+## Evidencia de reuniones del sprint
+Acta Semana 7
+- Fecha: 2026-05-11
+- Hora: 8:30 PM - 9:00 PM (GMT-5)
+- Medio: Meet / Slack
+- Objetivo: organizar tareas de Sprint 2
+
+- Decisiones:
+
+- Asignar desarrollo HU06, HU07 y HU08.
+- Asignar pruebas HU06, HU07 y HU08.
+- Evidencia: [Grabacion semana 7](https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQCE6-6nyQ25SIDjBfd4qaGQAYfVNXM9RNbXU3Ntip_NfAg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=qwMAHo)
+
+ Acta Semana 8
+pendiente
 ## Riesgos y acciones
 
 - Riesgo: funcionalidades de escritura sin cobertura automatizada suficiente.
