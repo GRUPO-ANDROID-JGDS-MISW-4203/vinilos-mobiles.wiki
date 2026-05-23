@@ -26,7 +26,7 @@ Extender la aplicacion con HU03, HU04 y HU05 manteniendo consistencia arquitecto
 
 ### 2) Documentacion
 
-- Arquitectura transversal: [Arquitectura](./Arquitectura.md).
+- Arquitectura transversal: [Arquitectura](./Arquitectura).
 - Estrategia de pruebas del sprint: definida en esta pagina.
 
 ### 3) Diseno y construccion
