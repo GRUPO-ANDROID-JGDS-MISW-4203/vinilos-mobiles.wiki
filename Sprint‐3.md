@@ -415,16 +415,73 @@ com.tsdc.vinilos/
 
 ### 5.1 Pruebas unitarias
 
-Comando: `./gradlew testDebugUnitTest` → ✅ **BUILD SUCCESSFUL**
+Comando: `./gradlew testDebugUnitTest` → ✅ **BUILD SUCCESSFUL — 46 tests, 0 failures, 0 errors**
 
-Las pruebas unitarias de Sprint 3 cubren ViewModels y Repositories de HU06-HU08 con `FakeVinylsApiService`:
+Todas las clases de test usan `FakeVinylsApiService` (implementacion de `VinylsApiService` con datos de prueba) para no depender de red ni Room en tests JVM.
 
-| Clase | Tests | Capa | HU |
-|---|---:|---|---|
-| `CollectorRepositoryTest` (ampliado) | 6 | Repository | HU05, HU06 |
-| `CollectorViewModelTest` (ampliado) | 6 | ViewModel | HU05, HU06 |
-| `CreateAlbumViewModelTest` | pendiente | ViewModel | HU07 |
-| `AddTrackViewModelTest` | pendiente | ViewModel | HU08 |
+#### Suite completa de pruebas unitarias
+
+| Clase | Tests | Capa | HU | Novedad Sprint 3 |
+|---|---:|---|---|---|
+| `ArtistMapperTest` | 2 | Mapper | HU03 | — |
+| `ArtistRepositoryTest` | 8 | Repository | HU03, HU04 | Actualizado para Room |
+| `ArtistViewModelTest` | 7 | ViewModel | HU03, HU04 | — |
+| `CollectorRepositoryTest` | 6 | Repository | HU05, HU06 | Actualizado para Room |
+| `CollectorViewModelTest` | 6 | ViewModel | HU05, HU06 | — |
+| `AlbumRepositoryTest` | 9 | Repository | HU01, HU02, HU07, HU08 | ✅ Nuevo |
+| `CreateAlbumViewModelTest` | 4 | ViewModel | HU07 | ✅ Nuevo |
+| `AddTrackViewModelTest` | 4 | ViewModel | HU08 | ✅ Nuevo |
+| **Total** | **46** | | HU01–HU08 | |
+
+---
+
+#### `AlbumRepositoryTest` — 9 casos (nuevo)
+
+| Test | Escenario |
+|---|---|
+| `getAlbums_returnsAlbumsFromApi` | API exitosa devuelve lista de albumes |
+| `getAlbums_whenApiThrowsNetworkError_returnsFallbackAlbums` | Sin red ni Room → devuelve datos de muestra hardcoded |
+| `getAlbums_callsApiOnEveryInvocation` | Room es el cache persistente; API se llama en cada invocacion |
+| `getAlbum_returnsAlbumFromApi` | API exitosa devuelve album por id |
+| `getAlbum_whenApiThrowsNetworkError_throwsException` | Sin red ni Room cache → propaga excepcion |
+| `createAlbum_callsApiAndReturnsCreatedAlbum` | POST exitoso devuelve album creado |
+| `createAlbum_whenApiFails_propagatesException` | POST falla → propaga excepcion al ViewModel |
+| `addTrack_callsApiAndReturnsCreatedTrack` | POST exitoso devuelve track creado |
+| `addTrack_whenApiFails_propagatesException` | POST falla → propaga excepcion al ViewModel |
+
+#### `CreateAlbumViewModelTest` — 4 casos (nuevo)
+
+| Test | Escenario |
+|---|---|
+| `createAlbum_whenSucceeds_publishesSuccessMessage` | POST 201 → `success.value` contiene "creado" |
+| `createAlbum_whenApiFails_publishesErrorMessage` | POST falla → `error.value` no nulo, `success` nulo |
+| `createAlbum_setsLoadingTrueDuringOperation` | `isLoading` true durante POST, false al terminar |
+| `createAlbum_clearsErrorBeforeNewRequest` | Estado previo limpiado antes de nueva llamada |
+
+#### `AddTrackViewModelTest` — 4 casos (nuevo)
+
+| Test | Escenario |
+|---|---|
+| `addTrack_whenSucceeds_publishesSuccessMessage` | POST 201 → `success.value` contiene "agregado" |
+| `addTrack_whenApiFails_publishesErrorMessage` | POST falla → `error.value` no nulo, `success` nulo |
+| `addTrack_setsLoadingTrueDuringOperation` | `isLoading` true durante POST, false al terminar |
+| `addTrack_passesCorrectAlbumIdToRepository` | Verifica que el `albumId` llega correctamente al repositorio |
+
+#### Patron FakeVinylsApiService
+
+Todos los tests unitarios usan una implementacion falsa de `VinylsApiService` inyectada via constructor:
+
+```kotlin
+// Patron comun en todas las clases de test
+val viewModel = AlbumViewModel(
+    AlbumRepository(
+        apiProvider = { FakeVinylsApiService(createdAlbum = fakeAlbum()) },
+        albumDao = null   // sin Room en tests JVM
+    )
+)
+```
+
+La inyeccion es posible porque `AlbumViewModel`, `ArtistRepository` y `CollectorRepository` exponen el `apiProvider` como parametro de constructor con valor por defecto (produccion usa `NetworkModule.api`).
 
 ---
 
