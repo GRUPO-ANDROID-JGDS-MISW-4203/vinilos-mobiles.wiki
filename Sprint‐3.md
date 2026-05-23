@@ -279,9 +279,43 @@ Se implemento soporte completo de TalkBack siguiendo la [guia de accesibilidad A
 
 #### Pruebas automatizadas con Accessibility Test Framework (ATF)
 
-Clase: `AccessibilityValidationTest` — usa `AccessibilityChecks.enable().setRunChecksFromRootView(true)` que integra el ATF con Espresso: cada `ViewAction` (click, scroll) dispara validaciones automáticas de contraste, touch targets, `contentDescription`, etiquetas de campos y mas.
+El Accessibility Test Framework (ATF) se integro directamente con Espresso mediante la dependencia oficial de Google. Con una sola llamada en `@BeforeClass`, cada `ViewAction` (click, scroll, swipe) dispara automaticamente validaciones de accesibilidad sobre la jerarquia completa de vistas.
 
+**Dependencia agregada en `app/build.gradle`:**
+
+```groovy
+androidTestImplementation 'androidx.test.espresso:espresso-accessibility:3.7.0'
 ```
+
+**Activacion en `AccessibilityValidationTest.kt`:**
+
+```kotlin
+companion object {
+    @BeforeClass
+    @JvmStatic
+    fun enableAccessibilityChecks() {
+        AccessibilityChecks.enable()
+            .setRunChecksFromRootView(true)   // analiza toda la jerarquia, no solo la vista tocada
+    }
+}
+```
+
+`setRunChecksFromRootView(true)` garantiza que el ATF inspeccione **todos** los elementos visibles en pantalla, no solo el que recibe la accion. Esto detecta problemas de contraste o etiquetas faltantes en cualquier parte del layout activo.
+
+**Categorias de validacion que ejecuta el ATF automaticamente:**
+
+| Categoria | Que verifica |
+|---|---|
+| Contraste de color | Ratio minimo 4.5:1 (texto normal) y 3:1 (texto grande) |
+| Tamano de touch target | Minimo 48×48 dp para elementos interactivos |
+| `contentDescription` | Presente en ImageView e ImageButton clickables |
+| `labelFor` | Spinners y campos sin hint deben tener etiqueta vinculada |
+| `AccessibilityLiveRegion` | Mensajes de error/carga anunciados automaticamente |
+| Duplicados de texto | Elementos con la misma descripcion no deben solaparse |
+
+**Comando de ejecucion:**
+
+```bash
 ./gradlew :app:connectedDebugAndroidTest \
   -Pandroid.testInstrumentationRunnerArguments.class=\
   com.tsdc.vinilos.ui.accessibility.AccessibilityValidationTest
@@ -289,14 +323,14 @@ Clase: `AccessibilityValidationTest` — usa `AccessibilityChecks.enable().setRu
 
 **Resultado: ✅ 6/6 PASSED — 0 failures, 0 errors**
 
-| Test | Pantalla validada | Estado |
-|---|---|---|
-| `acc01_albumsFragment_noAccessibilityErrors` | Lista de albumes (Visitante) | ✅ |
-| `acc02_albumDetailFragment_noAccessibilityErrors` | Detalle de album | ✅ |
-| `acc03_artistsFragment_noAccessibilityErrors` | Lista de artistas | ✅ |
-| `acc04_collectorsFragment_noAccessibilityErrors` | Lista de coleccionistas | ✅ |
-| `acc05_createAlbumFragment_noAccessibilityErrors` | Formulario crear album (Coleccionista) | ✅ |
-| `acc06_addTrackFragment_noAccessibilityErrors` | Formulario agregar track (Coleccionista) | ✅ |
+| Test | Pantalla validada | Rol | Estado |
+|---|---|---|---|
+| `acc01_albumsFragment_noAccessibilityErrors` | Lista de albumes | Visitante | ✅ |
+| `acc02_albumDetailFragment_noAccessibilityErrors` | Detalle de album | Visitante | ✅ |
+| `acc03_artistsFragment_noAccessibilityErrors` | Lista de artistas | Visitante | ✅ |
+| `acc04_collectorsFragment_noAccessibilityErrors` | Lista de coleccionistas | Visitante | ✅ |
+| `acc05_createAlbumFragment_noAccessibilityErrors` | Formulario crear album | Coleccionista | ✅ |
+| `acc06_addTrackFragment_noAccessibilityErrors` | Formulario agregar track | Coleccionista | ✅ |
 
 #### Cambios implementados
 
@@ -356,6 +390,16 @@ Navegacion probada el 2026-05-23 con TalkBack activo (borde verde = foco del lec
 | Indicador de carga | "Cargando, por favor espera" | ✅ |
 | Mensaje de error | Anunciado automaticamente (liveRegion polite) | ✅ |
 | FAB agregar track | "Agregar track al álbum, boton" | ✅ |
+
+#### Cobertura de accesibilidad — tres capas complementarias
+
+| Capa | Herramienta | Que detecta | Resultado |
+|---|---|---|---|
+| **Estatica** | Android Lint (`lintDebug`) | Atributos faltantes en XML (contentDescription, labelFor, importantForAccessibility) | ✅ 0 issues de Accessibility |
+| **Dinamica automatizada** | ATF + Espresso (`AccessibilityValidationTest`) | Contraste en runtime, touch targets, duplicados, live regions en 6 pantallas | ✅ 6/6 PASSED |
+| **Manual con lector de pantalla** | TalkBack en Pixel 10 (API 37) | Anuncios correctos, orden de foco, descripciones significativas | ✅ 12 elementos verificados |
+
+Las tres capas son complementarias: Lint atrapa errores en tiempo de compilacion, el ATF valida propiedades que solo se conocen en runtime (valores de color calculados, tamanos dp reales), y TalkBack confirma la experiencia real del usuario con discapacidad visual.
 
 ---
 
