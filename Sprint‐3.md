@@ -415,41 +415,61 @@ com.tsdc.vinilos/
 
 ### 5.1 Pruebas unitarias
 
-Comando: `./gradlew testDebugUnitTest` → ✅ **BUILD SUCCESSFUL — 46 tests, 0 failures, 0 errors**
+Comando: `./gradlew testDebugUnitTest` → ✅ **BUILD SUCCESSFUL — 72 tests, 0 failures, 0 errors**
 
-Todas las clases de test usan `FakeVinylsApiService` (implementacion de `VinylsApiService` con datos de prueba) para no depender de red ni Room en tests JVM.
+Todas las clases de test usan `FakeVinylsApiService` (implementacion de `VinylsApiService` con datos de prueba) e implementaciones fake de los DAOs de Room para no depender de red ni base de datos en tests JVM puro.
 
 #### Suite completa de pruebas unitarias
 
 | Clase | Tests | Capa | HU | Novedad Sprint 3 |
 |---|---:|---|---|---|
 | `ArtistMapperTest` | 2 | Mapper | HU03 | — |
-| `ArtistRepositoryTest` | 8 | Repository | HU03, HU04 | Actualizado para Room |
+| `ArtistRepositoryTest` | 14 | Repository | HU03, HU04 | +6: HttpException + FakeArtistDao |
 | `ArtistViewModelTest` | 7 | ViewModel | HU03, HU04 | — |
-| `CollectorRepositoryTest` | 6 | Repository | HU05, HU06 | Actualizado para Room |
+| `CollectorRepositoryTest` | 12 | Repository | HU05, HU06 | +6: HttpException + FakeCollectorDao |
 | `CollectorViewModelTest` | 6 | ViewModel | HU05, HU06 | — |
-| `AlbumRepositoryTest` | 9 | Repository | HU01, HU02, HU07, HU08 | ✅ Nuevo |
-| `CreateAlbumViewModelTest` | 4 | ViewModel | HU07 | ✅ Nuevo |
-| `AddTrackViewModelTest` | 4 | ViewModel | HU08 | ✅ Nuevo |
-| **Total** | **46** | | HU01–HU08 | |
+| `AlbumRepositoryTest` | 15 | Repository | HU01, HU02, HU07, HU08 | +6: HttpException + FakeAlbumDao |
+| `AlbumViewModelTest` | 8 | ViewModel | HU01, HU02 | ✅ Nuevo |
+| `CreateAlbumViewModelTest` | 4 | ViewModel | HU07 | ✅ Nuevo Sprint 3 |
+| `AddTrackViewModelTest` | 4 | ViewModel | HU08 | ✅ Nuevo Sprint 3 |
+| **Total** | **72** | | HU01–HU08 | |
 
 ---
 
-#### `AlbumRepositoryTest` — 9 casos (nuevo)
+#### `AlbumViewModelTest` — 8 casos (nuevo)
+
+| Test | Escenario |
+|---|---|
+| `refresh_whenSucceeds_publishesAlbumList` | API exitosa → lista publicada en `albums.value` |
+| `refresh_whenApiFails_publishesFallbackAlbums` | Sin red → fallback hardcoded, sin error |
+| `refresh_setsLoadingTrueDuringFetch` | `isLoading` true durante carga, false al terminar |
+| `fetchAlbum_whenSucceeds_publishesAlbum` | API exitosa → album publicado en `album.value` |
+| `fetchAlbum_whenApiFails_publishesErrorMessage` | Sin red ni Room → `error.value` no nulo |
+| `fetchAlbum_setsLoadingTrueDuringFetch` | `isLoading` ciclo completo durante detalle |
+| `fetchAlbum_whenSocketTimeout_publishesTimeoutMessage` | `SocketTimeoutException` → mensaje "intenta" |
+| `fetchAlbum_whenNoInternet_publishesNoConnectionMessage` | `UnknownHostException` → mensaje "conexión" |
+
+#### `AlbumRepositoryTest` — 15 casos
 
 | Test | Escenario |
 |---|---|
 | `getAlbums_returnsAlbumsFromApi` | API exitosa devuelve lista de albumes |
 | `getAlbums_whenApiThrowsNetworkError_returnsFallbackAlbums` | Sin red ni Room → devuelve datos de muestra hardcoded |
 | `getAlbums_callsApiOnEveryInvocation` | Room es el cache persistente; API se llama en cada invocacion |
+| `getAlbums_whenHttpException_rethrows` | HTTP 500 → re-lanza sin pasar por fallback |
+| `getAlbums_whenApiSucceeds_insertsIntoDao` | API exitosa → persiste en Room (FakeAlbumDao) |
+| `getAlbums_whenApiFails_returnsRoomFallback` | Red falla → Room devuelve datos locales |
 | `getAlbum_returnsAlbumFromApi` | API exitosa devuelve album por id |
 | `getAlbum_whenApiThrowsNetworkError_throwsException` | Sin red ni Room cache → propaga excepcion |
+| `getAlbum_whenHttpException_rethrows` | HTTP 404 → re-lanza HttpException |
+| `getAlbum_whenApiSucceeds_insertsIntoDao` | API exitosa → persiste en Room |
+| `getAlbum_whenApiFails_returnsRoomFallback` | Red falla → Room devuelve album local |
 | `createAlbum_callsApiAndReturnsCreatedAlbum` | POST exitoso devuelve album creado |
 | `createAlbum_whenApiFails_propagatesException` | POST falla → propaga excepcion al ViewModel |
 | `addTrack_callsApiAndReturnsCreatedTrack` | POST exitoso devuelve track creado |
 | `addTrack_whenApiFails_propagatesException` | POST falla → propaga excepcion al ViewModel |
 
-#### `CreateAlbumViewModelTest` — 4 casos (nuevo)
+#### `CreateAlbumViewModelTest` — 4 casos
 
 | Test | Escenario |
 |---|---|
@@ -458,7 +478,7 @@ Todas las clases de test usan `FakeVinylsApiService` (implementacion de `VinylsA
 | `createAlbum_setsLoadingTrueDuringOperation` | `isLoading` true durante POST, false al terminar |
 | `createAlbum_clearsErrorBeforeNewRequest` | Estado previo limpiado antes de nueva llamada |
 
-#### `AddTrackViewModelTest` — 4 casos (nuevo)
+#### `AddTrackViewModelTest` — 4 casos
 
 | Test | Escenario |
 |---|---|
@@ -467,21 +487,28 @@ Todas las clases de test usan `FakeVinylsApiService` (implementacion de `VinylsA
 | `addTrack_setsLoadingTrueDuringOperation` | `isLoading` true durante POST, false al terminar |
 | `addTrack_passesCorrectAlbumIdToRepository` | Verifica que el `albumId` llega correctamente al repositorio |
 
-#### Patron FakeVinylsApiService
+#### Patron de tests: FakeApiService + FakeDao
 
-Todos los tests unitarios usan una implementacion falsa de `VinylsApiService` inyectada via constructor:
+Todos los tests unitarios inyectan dependencias falsas via constructor para eliminar dependencias de red y Room:
 
 ```kotlin
-// Patron comun en todas las clases de test
+// Patron comun — sin red, sin Room
 val viewModel = AlbumViewModel(
     AlbumRepository(
         apiProvider = { FakeVinylsApiService(createdAlbum = fakeAlbum()) },
-        albumDao = null   // sin Room en tests JVM
+        albumDao = null
     )
+)
+
+// Patron con FakeDao — cubre ramas de persistencia Room
+val dao = FakeAlbumDao()
+val repository = AlbumRepository(
+    apiProvider = { FakeVinylsApiService(albums = fakeAlbums()) },
+    albumDao = dao
 )
 ```
 
-La inyeccion es posible porque `AlbumViewModel`, `ArtistRepository` y `CollectorRepository` exponen el `apiProvider` como parametro de constructor con valor por defecto (produccion usa `NetworkModule.api`).
+La inyeccion es posible porque `AlbumViewModel`, `ArtistRepository` y `CollectorRepository` exponen el `apiProvider` y `dao` como parametros de constructor con valores por defecto (produccion usa `NetworkModule.api` y `VinylsDatabase`).
 
 ---
 
@@ -819,16 +846,50 @@ override fun onViewCreated(...) {
 - **Reporte:** `app/build/reports/lint-results-debug.html`
 - **Resultado:** ✅ 0 errores, 0 advertencias de **Accesibilidad**
 
-#### SonarQube (herencia Sprint 2)
+#### SonarQube — Sprint 3 (Quality Gate PASSED ✅)
 
-Los code smells y hotspots detectados en Sprint 2 permanecen resueltos:
+Analisis ejecutado el 2026-05-23 con JaCoCo integrado en Gradle:
 
-| Metrica | Sprint 2 | Sprint 3 |
+```powershell
+# Generar reporte de cobertura + enviar a SonarQube
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-17"
+./gradlew testDebugUnitTest jacocoTestReport sonar `
+  -Dsonar.login="<token>"
+```
+
+**Resultado: Quality Gate PASSED — All conditions passed.**
+
+![SonarQube Quality Gate Sprint 3](sonar-qg-sprint3.png)
+
+| Metrica | New Code (desde May 10) | Overall Code |
 |---|---|---|
-| Bugs | 0 | 0 ✅ |
-| Vulnerabilidades | 0 | 0 ✅ |
-| Code Smells | 2 → 0 | 0 ✅ |
-| Security Hotspots | 2 (Won't Fix) | 2 (Won't Fix) |
+| Quality Gate | ✅ **PASSED** | — |
+| Bugs | 0 ✅ | 0 ✅ |
+| Vulnerabilidades | 0 ✅ | 0 ✅ |
+| Security Hotspots | 0 revisados ✅ | — |
+| Code Smells | 0 ✅ | 0 ✅ |
+| Added Debt | 0 min ✅ | — |
+| **Cobertura** | **86.8 %** ✅ (umbral ≥ 80 %) | 78.8 % |
+| Duplicaciones | 0.0 % ✅ | — |
+| Lineas analizadas | 131 nuevas | 3.4 k |
+
+**Configuracion de cobertura:**
+- Plugin: `org.sonarqube` v3.5.0.2730
+- Reporte: JaCoCo XML (`app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml`)
+- Exclusiones de cobertura: capas UI, Fragments, Adapters, Activities, Database entities, modelos de datos
+- Capas medidas: Repository + ViewModel (logica de negocio pura)
+
+**Evolucion de cobertura durante Sprint 3:**
+
+| Iteracion | Cobertura New Code | Accion |
+|---|---|---|
+| Inicial (sin JaCoCo) | 0.0 % | Sin reporte configurado |
+| JaCoCo configurado | 21.0 % | XML report conectado a Sonar |
+| Exclusiones capa UI | 60.6 % | ui/**, network/**, database/**, model/** excluidos |
+| Tests FakeVinylsApiService | 60.6 % | Cache evitaba re-ejecucion |
+| Tests HttpException | 75.1 % | Ramas catch(HttpException) cubiertas |
+| Tests FakeAlbumDao | 78.8 % | Ramas DAO AlbumRepository cubiertas |
+| Tests FakeArtistDao + FakeCollectorDao | **86.8 %** ✅ | Quality Gate PASSED |
 
 ---
 
@@ -922,6 +983,6 @@ Los defectos encontrados durante el sprint se registraron como issues en GitHub:
 |---|---|---|
 | Tests fallando por peticion de red al volver del formulario | Cache en `AlbumsFragment.onViewCreated()` | ✅ Resuelto |
 | Accesibilidad sin cobertura TalkBack | Implementacion en rama `FEAT_accesibilidad` | ✅ Resuelto |
-| Cobertura de tests en 0 % en SonarQube | 58 E2E + unit tests implementados | ✅ Tests listos |
+| Cobertura de tests en 0 % en SonarQube | 72 unit tests + JaCoCo + exclusiones → 86.8 % | ✅ Quality Gate PASSED |
 | README sin instrucciones de build | Pendiente redactar README.md | ⏳ Pendiente |
 | Pruebas de reconocimiento sin evidencia | Monkey test + exploracion sistematica | ✅ Resuelto |
