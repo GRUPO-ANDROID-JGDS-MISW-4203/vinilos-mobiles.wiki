@@ -40,6 +40,8 @@ Completar el MVP con HU06-HU08, asegurar calidad de operaciones de escritura y c
 
 - Priorizar pruebas de validacion de formularios y errores de red.
 - Garantizar evidencia de ejecucion de pruebas automatizadas.
+- ✅ Accesibilidad TalkBack implementada: `contentDescription`, `labelFor`, `accessibilityLiveRegion` — 0 issues en Lint.
+- ✅ 58 pruebas E2E instrumentadas, 100 % pasando en emulador Pixel 10 API 37.
 
 ## Estrategia de pruebas (Sprint 3)
 
@@ -169,17 +171,30 @@ Completar el MVP con HU06-HU08, asegurar calidad de operaciones de escritura y c
 
 | HU | Semana 1 | Semana 2 |
 |---|---|---|
-| HU06 | Pendiente | Pendiente |
-| HU07 | Pendiente | Pendiente |
-| HU08 | Pendiente | Pendiente |
+| HU06 | ✅ Completada | ✅ Completada |
+| HU07 | ✅ Completada | ✅ Completada |
+| HU08 | ✅ Completada | ✅ Completada |
 
 ## Resultados de pruebas
 
-Pendiente consolidar resultados en formato:
+| Comando | Resultado |
+|---|---|
+| `./gradlew testDebugUnitTest` | ✅ BUILD SUCCESSFUL |
+| `./gradlew connectedDebugAndroidTest` | ✅ BUILD SUCCESSFUL — **58 tests, 0 failures** |
+| `./gradlew lintDebug` | ✅ BUILD SUCCESSFUL — **0 problemas de accesibilidad** |
 
-- `./gradlew test`: PASS/FAIL
-- `./gradlew connectedAndroidTest`: PASS/FAIL
-- `./gradlew lint`: PASS/FAIL
+### Distribucion final de pruebas E2E (Sprint 3)
+
+| Clase de test | Tests | HU |
+|---|---:|---|
+| `CollectorDetailFragmentTest` | 8 | HU06 |
+| `CreateAlbumFragmentTest` | 7 | HU07 |
+| `AddTrackFragmentTest` | 7 | HU08 |
+| `CollectorDetailAddAlbumTest` | 11 | HU06 (flujo completo) |
+| **Nuevos en Sprint 3** | **33** | HU06–HU08 |
+| **Total acumulado** | **58** | HU01–HU08 |
+
+> Detalle completo de cambios y pruebas: [Preparacion Entrega 3](./Preparacion-Entrega-3)
 
 ## APK y release
 
