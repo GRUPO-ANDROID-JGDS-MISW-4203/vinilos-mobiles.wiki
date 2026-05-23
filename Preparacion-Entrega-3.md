@@ -247,9 +247,15 @@ adb shell settings put secure enabled_accessibility_services \
 adb shell settings put secure accessibility_enabled 1
 ```
 
-**Pantalla de Albums con TalkBack activo** (ícono circular visible en barra de estado):
+**Navegacion con TalkBack activo** (borde verde = foco del lector de pantalla):
 
-![TalkBack activo en pantalla de Albums](./talkback_albums.png)
+| Albums — foco chip Coleccionista | Album card enfocado (TalkBack anuncia: "Álbum Poeta del pueblo, Rubén Blades Bellido de Luna, 1984") |
+|---|---|
+| ![albums talkback](./talkback/01_albums_talkback.png) | ![album card](./talkback/02_album_card_focused.png) |
+
+| Tab Artistas enfocado | Tarjeta artista enfocada |
+|---|---|
+| ![artistas tab](./talkback/04_artistas_tab_focused.png) | ![ruben blades](./talkback/07_artist_card_focused.png) |
 
 **Comportamiento verificado con TalkBack:**
 

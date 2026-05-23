@@ -311,12 +311,24 @@ adb shell settings put secure enabled_accessibility_services \
 adb shell settings put secure accessibility_enabled 1
 ```
 
-![Pantalla de Albums con TalkBack activo](./talkback_albums.png)
+Navegacion probada el 2026-05-23 con TalkBack activo (borde verde = foco del lector de pantalla):
+
+| Albums — foco en chip rol | Album card "Poeta del pueblo" enfocado |
+|---|---|
+| ![albums talkback](./talkback/01_albums_talkback.png) | ![album card focused](./talkback/02_album_card_focused.png) |
+
+| Tab "Artistas" enfocado | Tarjeta "Rubén Blades" enfocada |
+|---|---|
+| ![artistas tab](./talkback/04_artistas_tab_focused.png) | ![ruben blades](./talkback/07_artist_card_focused.png) |
 
 | Elemento | Descripcion TalkBack anunciada | ✅ |
 |---|---|---|
-| Tarjeta de album | "Álbum Buscando América, Rubén Blades, 1984" | ✅ |
+| Chip de rol | "Coleccionista, boton" | ✅ |
+| Tarjeta de album | "Álbum Poeta del pueblo, Rubén Blades Bellido de Luna, 1984" | ✅ |
 | Imagen portada | Excluida (tarjeta leida como unidad) | ✅ |
+| Campo busqueda artistas | "Buscar por nombre u origen, campo de texto" | ✅ |
+| Tarjeta de artista | "Rubén Blades Bellido de Luna, Es un cantante…" | ✅ |
+| Tab de navegacion | "Artistas, seleccionado, tab" | ✅ |
 | FAB crear album | "Crear nuevo álbum, boton" | ✅ |
 | Spinner sello | "Sello discográfico, campo obligatorio" | ✅ |
 | Spinner genero | "Género musical, campo obligatorio" | ✅ |
