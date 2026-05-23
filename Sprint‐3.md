@@ -273,9 +273,30 @@ Emulador: Pixel 10, API 37
 
 ### 4.3 Accesibilidad TalkBack (11 pts)
 
-Rama: `FEAT_accesibilidad` — commit `8321d3c`
+Rama: `FEAT_accesibilidad` — commits `8321d3c`, `2ba7c0c`
 
 Se implemento soporte completo de TalkBack siguiendo la [guia de accesibilidad Android del curso](https://thesoftwaredesignlab.github.io/SE4MACodelabs/android-accessibility/index.html).
+
+#### Pruebas automatizadas con Accessibility Test Framework (ATF)
+
+Clase: `AccessibilityValidationTest` — usa `AccessibilityChecks.enable().setRunChecksFromRootView(true)` que integra el ATF con Espresso: cada `ViewAction` (click, scroll) dispara validaciones automáticas de contraste, touch targets, `contentDescription`, etiquetas de campos y mas.
+
+```
+./gradlew :app:connectedDebugAndroidTest \
+  -Pandroid.testInstrumentationRunnerArguments.class=\
+  com.tsdc.vinilos.ui.accessibility.AccessibilityValidationTest
+```
+
+**Resultado: ✅ 6/6 PASSED — 0 failures, 0 errors**
+
+| Test | Pantalla validada | Estado |
+|---|---|---|
+| `acc01_albumsFragment_noAccessibilityErrors` | Lista de albumes (Visitante) | ✅ |
+| `acc02_albumDetailFragment_noAccessibilityErrors` | Detalle de album | ✅ |
+| `acc03_artistsFragment_noAccessibilityErrors` | Lista de artistas | ✅ |
+| `acc04_collectorsFragment_noAccessibilityErrors` | Lista de coleccionistas | ✅ |
+| `acc05_createAlbumFragment_noAccessibilityErrors` | Formulario crear album (Coleccionista) | ✅ |
+| `acc06_addTrackFragment_noAccessibilityErrors` | Formulario agregar track (Coleccionista) | ✅ |
 
 #### Cambios implementados
 
