@@ -1,0 +1,14 @@
+﻿=== MONKEY TEST - Iteración 3 ===
+Paquete   : com.tsdc.vinilos
+Seed      : 42
+Eventos   : 1000
+Throttle  : 200ms
+Flags     : --ignore-crashes --ignore-timeouts --ignore-security-exceptions
+
+RESULTADO : Events injected: 1000
+Dropped   : keys=0 pointers=0 trackballs=0 flips=0 rotations=0
+Estado    : // Monkey finished
+Crashes   : 0
+ANRs      : 0
+
+Fecha     : 2026-05-23

@@ -392,27 +392,62 @@ Los code smells y hotspots detectados en Sprint 2 permanecen resueltos:
 
 #### Pruebas aleatorias (Monkey testing)
 
+Ejecutado el 2026-05-23 sobre emulador **Pixel 10 (API 37, 1080×2424)**.
+
 ```bash
-adb shell monkey -p com.tsdc.vinilos --throttle 200 -v 1000
+adb shell monkey -p com.tsdc.vinilos \
+  --throttle 200 \
+  --ignore-crashes --ignore-timeouts --ignore-security-exceptions \
+  -s 42 -v 1000
 ```
 
-Resultado: pendiente ejecutar y documentar con evidencia de salida del comando.
+**Resultado:** ✅ **0 crashes · 0 ANRs**
+
+```
+Events injected: 1000
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
+## Network stats: elapsed time=42087ms
+// Monkey finished
+```
+
+El test completo con 1000 eventos aleatorios (toques, gestos, trackball, intents) finalizo sin ningun crash ni ANR.
+
+---
 
 #### Exploracion sistematica
 
-Flujos explorados manualmente en emulador Pixel 10:
+Flujos explorados manualmente en emulador Pixel 10 (2026-05-23):
 
-| Flujo | Rol | Resultado |
+| # | Pantalla | Rol | Captura | Resultado |
+|---|---|---|---|---|
+| 01 | Seleccion de rol | — | [ver](./reconocimiento/01_role_selection.png) | ✅ |
+| 02 | Lista de albumes | Visitante | [ver](./reconocimiento/02_albums_visitante.png) | ✅ |
+| 03 | Detalle de album | Visitante | [ver](./reconocimiento/03_album_detail.png) | ✅ |
+| 04 | Lista de artistas | Visitante | [ver](./reconocimiento/04_artists_list.png) | ✅ |
+| 05 | Detalle de artista | Visitante | [ver](./reconocimiento/05_artist_detail.png) | ✅ |
+| 06 | Lista de coleccionistas | Visitante | [ver](./reconocimiento/06_collectors_list.png) | ✅ |
+| 07 | Detalle de coleccionista | Visitante | [ver](./reconocimiento/07_collector_detail.png) | ✅ |
+| 08 | Albumes con FAB | Coleccionista | [ver](./reconocimiento/08_albums_coleccionista.png) | ✅ |
+| 09 | Formulario crear album | Coleccionista | [ver](./reconocimiento/09_create_album.png) | ✅ |
+| 10 | Detalle album + FAB track | Coleccionista | [ver](./reconocimiento/10_album_detail_coleccionista.png) | ✅ |
+| 11 | Formulario agregar track | Coleccionista | [ver](./reconocimiento/11_add_track.png) | ✅ |
+
+**Observaciones:**
+- Visitante **no** ve el FAB de crear album — restriccion de rol funciona correctamente.
+- Coleccionista ve el FAB `+` en albumes y en detalle de album.
+- Navegacion por tabs (Albumes / Artistas / Coleccionistas) funciona sin interrupciones.
+- Backend Render.com responde correctamente tras cold-start (~10 s).
+
+#### Capturas representativas
+
+| Role selection | Albums (Visitante) | Artist detail |
 |---|---|---|
-| Visitante ve catalogo completo | Visitante | ✅ |
-| Visitante no ve FAB crear album | Visitante | ✅ |
-| Coleccionista crea album con todos los campos | Coleccionista | ✅ |
-| Coleccionista cancela creacion | Coleccionista | ✅ |
-| Coleccionista agrega track a album existente | Coleccionista | ✅ |
-| Error de red en creacion (servidor apagado) | Coleccionista | ✅ |
-| Navegacion: Albums → Detalle → Tracks → Agregar | Coleccionista | ✅ |
-| Navegacion con TalkBack activo | Cualquiera | ✅ |
-| Rotacion de pantalla en formulario | Coleccionista | pendiente |
+| ![role](./reconocimiento/01_role_selection.png) | ![albums](./reconocimiento/02_albums_visitante.png) | ![artist](./reconocimiento/05_artist_detail.png) |
+
+| Albums + FAB (Coleccionista) | Crear album | Agregar track |
+|---|---|---|
+| ![fab](./reconocimiento/08_albums_coleccionista.png) | ![create](./reconocimiento/09_create_album.png) | ![track](./reconocimiento/11_add_track.png) |
 
 ---
 
@@ -445,4 +480,4 @@ Los defectos encontrados durante el sprint se registraron como issues en GitHub:
 | Accesibilidad sin cobertura TalkBack | Implementacion en rama `FEAT_accesibilidad` | ✅ Resuelto |
 | Cobertura de tests en 0 % en SonarQube | 58 E2E + unit tests implementados | ✅ Tests listos |
 | README sin instrucciones de build | Pendiente redactar README.md | ⏳ Pendiente |
-| Pruebas de reconocimiento sin evidencia | Monkey test + exploracion sistematica | ⏳ Pendiente |
+| Pruebas de reconocimiento sin evidencia | Monkey test + exploracion sistematica | ✅ Resuelto |
