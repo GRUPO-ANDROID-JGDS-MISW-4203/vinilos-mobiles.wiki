@@ -971,9 +971,12 @@ Los defectos encontrados durante el sprint se registraron como issues en GitHub:
 
 ## 6. APK y Release
 
-- **APK debug:** generado con `./gradlew assembleDebug`
-- **APK release:** pendiente generar y publicar como artefacto del repositorio
-- **Tag en `main`:** pendiente crear tag `v3.0.0` al cerrar el sprint
+| Artefacto | Estado | Detalle |
+|---|---|---|
+| APK debug | ✅ | `./gradlew assembleDebug` |
+| APK release | ✅ | Generado con Android Studio → Build Signed APK · `app/release/app-release.apk` |
+| README tecnico | ✅ | Requisitos, comandos de build, pruebas y lint documentados en `README.md` |
+| Tag `v3.0.0` en `main` | ⏳ | Pendiente publicar en el repositorio remoto |
 
 ---
 
@@ -984,5 +987,5 @@ Los defectos encontrados durante el sprint se registraron como issues en GitHub:
 | Tests fallando por peticion de red al volver del formulario | Cache en `AlbumsFragment.onViewCreated()` | ✅ Resuelto |
 | Accesibilidad sin cobertura TalkBack | Implementacion en rama `FEAT_accesibilidad` | ✅ Resuelto |
 | Cobertura de tests en 0 % en SonarQube | 72 unit tests + JaCoCo + exclusiones → 86.8 % | ✅ Quality Gate PASSED |
-| README sin instrucciones de build | Pendiente redactar README.md | ⏳ Pendiente |
+| README sin instrucciones de build | README.md actualizado con requisitos, comandos y stack | ✅ Resuelto |
 | Pruebas de reconocimiento sin evidencia | Monkey test + exploracion sistematica | ✅ Resuelto |
