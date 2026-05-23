@@ -80,6 +80,10 @@ Directorio de artistas y comunidad de coleccionistas. Consolidacion de integraci
 
 Detalle de coleccionista y operaciones de escritura. Pruebas de accesibilidad, calidad y cierre funcional del MVP.
 
+### [Preparacion Entrega 3](./Preparacion-Entrega-3) - Sprint 3
+
+Documentacion de los cambios tecnicos implementados como preparacion para la Entrega 3: pruebas E2E para HU07/HU08, accesibilidad TalkBack (58 tests, 0 fallos), y correcciones de bugs en tests.
+
 | HU | Historia | Pts | Responsable lider |
 |---|---|---:|---|
 | HU06 | Consultar la informacion detallada de coleccionista | 5 | Juan Carlos Lopez |
