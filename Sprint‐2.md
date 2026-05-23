@@ -3,7 +3,8 @@
 ## Objetivo del sprint
 
 Extender la aplicacion con HU03, HU04 y HU05 manteniendo consistencia arquitectonica y cobertura de pruebas.
-
+## Reflexion de la Estimacion Iteracion 1
+[Reflexion de la Estimacion Iteracion 1](Sprint‐1#reflexion-sobre-la-estimacion-de-la-iteracion-1)
 ## Historias de usuario comprometidas
 
 - HU03 - Consultar listado de artistas.
@@ -25,7 +26,7 @@ Extender la aplicacion con HU03, HU04 y HU05 manteniendo consistencia arquitecto
 
 ### 2) Documentacion
 
-- Arquitectura transversal: [Arquitectura](./Arquitectura.md).
+- Arquitectura transversal: [Arquitectura](./Arquitectura).
 - Estrategia de pruebas del sprint: definida en esta pagina.
 
 ### 3) Diseno y construccion
@@ -307,7 +308,7 @@ suspend fun getAlbumsByArtist(artistName: String): List<Album> {
 ---
 
 ## Analisis estatico con SonarQube
-<img width="1205" height="772" alt="image" src="https://github.com/user-attachments/assets/5ec9fb25-c071-49fd-bc74-85a443489215" />
+<img width="1205" alt="image" src="https://github.com/user-attachments/assets/5ec9fb25-c071-49fd-bc74-85a443489215" />
 
 
 ### Configuracion
@@ -528,8 +529,7 @@ Acta Semana 5
 - Fecha: 2026-05-04
 - Hora: 8:30 PM - 9:00 PM (GMT-5)
 - Medio: Meet / Slack
-
-- Objetivo: Pendiente
+- Evidencia: [Grabacion semana 6](https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQDPrlA4x2FiQYgm78BuBJI0AU-huRcOCMnnznkLQ_bzWNk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=RIAfNH)
 
 | Riesgo | Accion | Estado |
 |--------|--------|--------|
@@ -538,3 +538,10 @@ Acta Semana 5
 | Sin cache en `ArtistRepository` | Cache agregado en `getArtists()`, `getArtist()` y `getAlbumsByArtist()` | ✅ Resuelto |
 | `Log.d()` en produccion en `ArtistRepository` y `ArtistDetailFragment` | Eliminados en rama `fix/artist-repository-cache` | ✅ Resuelto |
 | Cobertura de tests en 0% en SonarQube | 29 pruebas unitarias implementadas y en verde; ejecutar `testDebugUnitTest` + `sonar` juntos para reportar cobertura | ✅ Tests listos — sonar pendiente re-ejecutar |
+
+# Acuerdos y Retrospectiva Sprint2
+
+<img width="1170" height="887" alt="retro 2" src="https://github.com/user-attachments/assets/c723c465-835a-4eab-b9d8-70f65f5dbe06" />
+<img width="1137" height="827" alt="retro 2 compr" src="https://github.com/user-attachments/assets/d6780861-869b-4655-8b87-5cebed21b7f7" />
+
+
