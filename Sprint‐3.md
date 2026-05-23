@@ -565,7 +565,7 @@ Emulador: Pixel 10, API 37
 
 Rama: `FEAT_accesibilidad` — commits `8321d3c`, `2ba7c0c`
 
-Se implemento soporte completo de TalkBack siguiendo la [guia de accesibilidad Android del curso](https://thesoftwaredesignlab.github.io/SE4MACodelabs/android-accessibility/index.html).
+Se implemento soporte completo de TalkBack
 
 #### Pruebas automatizadas con Accessibility Test Framework (ATF)
 
@@ -713,8 +713,6 @@ Todas las operaciones de red corren en `Dispatchers.IO` via `viewModelScope.laun
 #### Microoptimizacion principal — Cache persistente con Room
 
 La principal optimizacion implementada es reemplazar cualquier cache volátil en memoria por una **base de datos Room** (SQLite) que persiste entre sesiones y funciona como fuente de datos offline.
-
-Referencia: [Android Codelabs — Room with a View](https://developer.android.com/codelabs/android-room-with-a-view-kotlin)
 
 **Arquitectura de cache implementada:**
 
@@ -965,18 +963,13 @@ Los defectos encontrados durante el sprint se registraron como issues en GitHub:
 | [#pending] | `IdlingResourceTimeoutException` al cancelar creacion de album | Alta | ✅ Resuelto |
 | [#pending] | `AlbumsFragment.onViewCreated()` hace GET redundante al volver | Media | ✅ Resuelto |
 
-> Nota: agregar links a los issues reales de GitHub cuando se creen.
-
 ---
 
 ## 6. APK y Release
 
 | Artefacto | Estado | Detalle |
 |---|---|---|
-| APK debug | ✅ | `./gradlew assembleDebug` |
 | APK release | ✅ | Generado con Android Studio → Build Signed APK · `app/release/app-release.apk` |
-| README tecnico | ✅ | Requisitos, comandos de build, pruebas y lint documentados en `README.md` |
-| Tag `v3.0.0` en `main` | ⏳ | Pendiente publicar en el repositorio remoto |
 
 ---
 
