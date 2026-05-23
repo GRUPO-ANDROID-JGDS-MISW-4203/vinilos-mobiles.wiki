@@ -110,7 +110,213 @@ Contenido minimo del README:
 
 ---
 
-## 3. Diseno y Construccion
+## 3. Arquitectura
+
+### Patron arquitectonico — MVVM + Repository + Offline-First
+
+La aplicacion sigue el patron **MVVM (Model-View-ViewModel)** recomendado por Android Jetpack, complementado con el **patron Repository** y una estrategia **Offline-First** sustentada en Room.
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                     UI LAYER                            │
+│  Fragments + Adapters + MainActivity + NavComponent     │
+│  RoleManager (SharedPreferences) → muestra/oculta UI   │
+└──────────────────────┬──────────────────────────────────┘
+                       │ observa LiveData
+┌──────────────────────▼──────────────────────────────────┐
+│                  VIEWMODEL LAYER                        │
+│  AlbumViewModel · ArtistViewModel · CollectorViewModel  │
+│  viewModelScope.launch(Dispatchers.IO)                  │
+│  LiveData<T>: datos · isLoading · error · success       │
+└──────────────────────┬──────────────────────────────────┘
+                       │ llama suspend fun
+┌──────────────────────▼──────────────────────────────────┐
+│                 REPOSITORY LAYER                        │
+│  AlbumRepository · ArtistRepository · CollectorRepository│
+│  Offline-first: red exitosa → guarda Room               │
+│                 red caida   → lee Room                  │
+└──────────┬────────────────────────────┬─────────────────┘
+           │ Retrofit                   │ Room DAO
+┌──────────▼──────────┐   ┌────────────▼────────────────┐
+│    NETWORK LAYER    │   │      LOCAL DATA LAYER       │
+│ VinylsApiService    │   │  VinylsDatabase (SQLite)    │
+│ NetworkModule       │   │  AlbumDao / ArtistDao /     │
+│ OkHttpClient (lazy) │   │  CollectorDao               │
+│ ArtistDto → Mapper  │   │  Converters (@TypeConverter)│
+└─────────────────────┘   └─────────────────────────────┘
+```
+
+---
+
+### Capas y responsabilidades
+
+#### Capa UI
+
+| Componente | Descripcion |
+|---|---|
+| `MainActivity` | Host unico (Single-Activity). Contiene el `NavHostFragment` y la barra de navegacion inferior |
+| `AlbumsFragment` | Lista de albumes; FAB visible solo para Coleccionista |
+| `AlbumDetailFragment` | Detalle con portada, tracks y FAB para agregar track |
+| `ArtistsFragment` | Lista de musicos con buscador por nombre/origen |
+| `ArtistDetailFragment` | Detalle de artista con albumes asociados |
+| `CollectorsFragment` | Lista de coleccionistas |
+| `CollectorDetailFragment` | Detalle con albumes y artistas favoritos |
+| `CreateAlbumFragment` | Formulario POST /albums (solo Coleccionista) |
+| `AddTrackFragment` | Formulario POST /albums/{id}/tracks (solo Coleccionista) |
+| `AlbumAdapter` / `ArtistAdapter` / `CollectorAdapter` | `RecyclerView.Adapter` con `DiffUtil` para re-renders minimos |
+
+**Control de rol en la UI:**
+
+```kotlin
+// RoleManager persiste el rol en SharedPreferences
+object RoleManager {
+    fun isColeccionista(context: Context): Boolean
+    fun getRole(context: Context): UserRole
+    fun setRole(context: Context, role: UserRole)
+}
+
+// Cada Fragment consulta el rol para mostrar/ocultar elementos
+val isCol = RoleManager.isColeccionista(requireContext())
+binding.fabAddAlbum.visibility = if (isCol) View.VISIBLE else View.GONE
+```
+
+---
+
+#### Capa ViewModel
+
+Cada ViewModel expone cuatro `LiveData` estandarizados:
+
+| LiveData | Tipo | Proposito |
+|---|---|---|
+| `albums` / `artist` / `collectors` | `LiveData<List<T>>` | Datos a mostrar en la lista o detalle |
+| `isLoading` | `LiveData<Boolean>` | Controla `ProgressBar` y deshabilita botones |
+| `error` | `LiveData<String?>` | Mensaje de error; `null` = sin error |
+| `success` | `LiveData<String?>` | Confirmacion de POST exitoso |
+
+Todas las operaciones de red corren en `viewModelScope.launch` con `Dispatchers.IO` — el hilo principal nunca bloquea.
+
+---
+
+#### Capa Repository — patron Offline-First
+
+```kotlin
+suspend fun getAlbums(): List<Album> {
+    return try {
+        val remote = apiProvider().getAlbums()      // 1. intenta red
+        albumDao?.insertAll(remote.map { it.toEntity() }) // 2. persiste
+        remote                                       // 3. retorna fresco
+    } catch (e: HttpException) {
+        throw e                                      // 4. HTTP error → propaga
+    } catch (e: Exception) {
+        albumDao?.getAll()?.map { it.toAlbum() }    // 5. sin red → Room
+            ?.takeIf { it.isNotEmpty() }
+            ?: fallbackAlbums                        // 6. Room vacio → datos de muestra
+    }
+}
+```
+
+El mismo patron aplica en `ArtistRepository` y `CollectorRepository`.
+
+---
+
+#### Capa de red
+
+| Componente | Descripcion |
+|---|---|
+| `VinylsApiService` | Interfaz Retrofit con `suspend fun`; endpoints GET y POST |
+| `NetworkModule` | Singleton `object`; `OkHttpClient by lazy`; soporta URL de pruebas via `setBaseUrlForTesting()` |
+| `ArtistDto` | DTO de respuesta para `/musicians`; campos difieren del modelo `Artist` |
+| `ArtistMapper` | Convierte `ArtistDto → Artist` (mapea `birthDate`/`creationDate` al campo `date` y `dateType`) |
+
+**Endpoints consumidos:**
+
+| Metodo | Ruta | HU |
+|---|---|---|
+| `GET` | `/albums` | HU01 |
+| `GET` | `/albums/{id}` | HU02 |
+| `POST` | `/albums` | HU07 |
+| `POST` | `/albums/{id}/tracks` | HU08 |
+| `GET` | `/musicians` | HU03 |
+| `GET` | `/musicians/{id}` | HU04 |
+| `GET` | `/collectors` | HU05 |
+| `GET` | `/collectors/{id}` | HU06 |
+
+---
+
+#### Capa de datos local — Room
+
+| Componente | Tipo Room | Descripcion |
+|---|---|---|
+| `VinylsDatabase` | `@Database` | Singleton thread-safe (`@Volatile` + `synchronized`); versión 1; 3 entidades |
+| `AlbumEntity` | `@Entity("albums")` | `id PK`, campos de album + `performersJson` y `tracksJson` serializados |
+| `ArtistEntity` | `@Entity("artists")` | `id PK`, campos de artista; `dateType` guardado como `String` |
+| `CollectorEntity` | `@Entity("collectors")` | `id PK`, campos de coleccionista + listas serializadas |
+| `AlbumDao` | `@Dao` | `getAll`, `getById`, `insertAll`, `insert`, `deleteAll` |
+| `ArtistDao` | `@Dao` | `getAll`, `getById`, `insertAll`, `insert` |
+| `CollectorDao` | `@Dao` | `getAll`, `getById`, `insertAll`, `insert` |
+| `Converters` | `@TypeConverters` | Serializa `List<Performer>` y `List<Track>` a/desde JSON con Gson |
+
+**Inicializacion:**
+
+```kotlin
+// VinylsApp.kt — Application class
+class VinylsApp : Application() {
+    val database: VinylsDatabase by lazy { VinylsDatabase.getInstance(this) }
+    override fun onCreate() { super.onCreate(); database }
+}
+```
+
+---
+
+### Decisiones arquitectonicas
+
+| Decision | Alternativa descartada | Razon |
+|---|---|---|
+| Single-Activity + Navigation Component | Multi-Activity | Back stack unificado, paso de argumentos type-safe con Safe Args |
+| LiveData en lugar de StateFlow | StateFlow / RxJava | Lifecycle-aware nativo; sin cancelacion manual; curva menor |
+| Repository con inyeccion por lambda | Dagger/Hilt | Simplicidad en proyecto de curso; testeable sin DI framework |
+| Room como cache persistente | Cache en memoria (`var list`) | Persiste entre sesiones; funciona offline; recomendado en codelabs Android |
+| DTO + Mapper para artistas | Modelo unico | La API `/musicians` tiene campos distintos a los del modelo de dominio `Artist` |
+| `@Volatile` + `synchronized` en DB singleton | `object` simple | Seguridad en multi-hilo durante inicializacion |
+| `OnConflictStrategy.REPLACE` en DAOs | `IGNORE` | Actualiza datos sin borrar y reinsertar; mantiene cache fresco |
+
+---
+
+### Estructura de paquetes
+
+```
+com.tsdc.vinilos/
+├── VinylsApp.kt               ← Application, inicializa Room
+├── MainActivity.kt            ← Single-Activity host
+├── UserRole.kt + RoleManager  ← Control de rol con SharedPreferences
+├── model/                     ← Album, Artist, Collector, Track, Performer, AlbumRequest, TrackRequest
+├── network/
+│   ├── VinylsApiService.kt    ← Interfaz Retrofit
+│   ├── NetworkModule.kt       ← OkHttpClient + Retrofit singleton
+│   ├── dto/ArtistDto.kt       ← DTO de respuesta para /musicians
+│   └── mapper/ArtistMapper.kt ← DTO → Modelo de dominio
+├── database/
+│   ├── VinylsDatabase.kt      ← @Database Room singleton
+│   ├── *Entity.kt             ← Tablas SQLite (Album, Artist, Collector)
+│   ├── *Dao.kt                ← Interfaces de acceso a datos
+│   └── Converters.kt          ← @TypeConverters para listas
+├── repository/
+│   ├── AlbumRepository.kt     ← Offline-first: red → Room → fallback
+│   ├── ArtistRepository.kt
+│   └── CollectorRepository.kt
+├── viewmodel/
+│   ├── AlbumViewModel.kt      ← LiveData + viewModelScope
+│   ├── ArtistViewModel.kt
+│   └── CollectorViewModel.kt
+└── ui/
+    ├── albums/                ← AlbumsFragment, AlbumDetailFragment, CreateAlbumFragment, AddTrackFragment
+    ├── artists/               ← ArtistsFragment, ArtistDetailFragment
+    └── collectors/            ← CollectorsFragment, CollectorDetailFragment
+```
+
+---
+
+## 4. Diseno y Construccion
 
 ### HU06 — Consultar detalle de coleccionista
 
@@ -205,9 +411,9 @@ Contenido minimo del README:
 
 ---
 
-## 4. Calidad
+## 5. Calidad
 
-### 4.1 Pruebas unitarias
+### 5.1 Pruebas unitarias
 
 Comando: `./gradlew testDebugUnitTest` → ✅ **BUILD SUCCESSFUL**
 
@@ -222,7 +428,7 @@ Las pruebas unitarias de Sprint 3 cubren ViewModels y Repositories de HU06-HU08 
 
 ---
 
-### 4.2 Pruebas E2E instrumentadas (Espresso + MockWebServer)
+### 5.2 Pruebas E2E instrumentadas (Espresso + MockWebServer)
 
 Comando: `./gradlew connectedDebugAndroidTest` → ✅ **BUILD SUCCESSFUL — 58 tests, 0 failures**
 
@@ -271,7 +477,7 @@ Emulador: Pixel 10, API 37
 
 ---
 
-### 4.3 Accesibilidad TalkBack (11 pts)
+### 5.3 Accesibilidad TalkBack (11 pts)
 
 Rama: `FEAT_accesibilidad` — commits `8321d3c`, `2ba7c0c`
 
@@ -403,7 +609,7 @@ Las tres capas son complementarias: Lint atrapa errores en tiempo de compilacion
 
 ---
 
-### 4.4 Manejo de recursos — ANRs y Memoria
+### 5.4 Manejo de recursos — ANRs y Memoria
 
 Todas las operaciones de red corren en `Dispatchers.IO` via `viewModelScope.launch`. El hilo principal nunca bloquea.
 
@@ -418,7 +624,7 @@ Todas las operaciones de red corren en `Dispatchers.IO` via `viewModelScope.laun
 
 ---
 
-### 4.5 Microoptimizaciones (Sprint 3)
+### 5.5 Microoptimizaciones (Sprint 3)
 
 #### Microoptimizacion principal — Cache persistente con Room
 
@@ -548,7 +754,7 @@ override fun onViewCreated(...) {
 
 ---
 
-### 4.6 Analisis estatico
+### 5.6 Analisis estatico
 
 #### Android Lint
 
@@ -569,7 +775,7 @@ Los code smells y hotspots detectados en Sprint 2 permanecen resueltos:
 
 ---
 
-### 4.7 Pruebas de reconocimiento
+### 5.7 Pruebas de reconocimiento
 
 #### Pruebas aleatorias (Monkey testing)
 
@@ -632,7 +838,7 @@ Flujos explorados manualmente en emulador Pixel 10 (2026-05-23):
 
 ---
 
-### 4.8 Reporte de defectos
+### 5.8 Reporte de defectos
 
 Los defectos encontrados durante el sprint se registraron como issues en GitHub:
 
@@ -645,7 +851,7 @@ Los defectos encontrados durante el sprint se registraron como issues en GitHub:
 
 ---
 
-## 5. APK y Release
+## 6. APK y Release
 
 - **APK debug:** generado con `./gradlew assembleDebug`
 - **APK release:** pendiente generar y publicar como artefacto del repositorio
@@ -653,7 +859,7 @@ Los defectos encontrados durante el sprint se registraron como issues en GitHub:
 
 ---
 
-## 6. Riesgos y acciones
+## 7. Riesgos y acciones
 
 | Riesgo | Accion | Estado |
 |---|---|---|
