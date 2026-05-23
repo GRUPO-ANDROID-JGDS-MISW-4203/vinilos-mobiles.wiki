@@ -1,222 +1,448 @@
-# Sprint 3 (Semanas 7-8)
+# Sprint 3 — Iteracion 3 (Semanas 7-8)
 
-## Objetivo del sprint
+## Historias de usuario
 
-Completar el MVP con HU06-HU08, asegurar calidad de operaciones de escritura y consolidar evidencia final de release.
+| HU | Historia | Pts | Responsable | Estado |
+|---|---|---:|---|---|
+| HU06 | Consultar detalle de coleccionista | 5 | Juan Carlos Lopez | ✅ Completada |
+| HU07 | Crear un album | 5 | Santiago Guerrero | ✅ Completada |
+| HU08 | Asociar tracks con un album | 8 | David Cabarcas | ✅ Completada |
+| **Total** | | **18** | | |
 
-## Historias de usuario comprometidas
+---
 
-- HU06 - Consultar detalle de coleccionista.
-- HU07 - Crear un album.
-- HU08 - Asociar tracks con un album.
+## 1. Practicas Agiles
 
-| HU | Historia | Puntos |
+### Acta Semana 7
+
+- **Fecha:** 2026-05-11
+- **Hora:** 8:30 PM – 9:00 PM (GMT-5)
+- **Medio:** Google Meet / Slack
+- **Objetivo:** Planificacion Sprint 3 — asignacion de HU06, HU07, HU08
+
+**Decisiones:**
+- Asignar desarrollo HU06 (Juan Carlos), HU07 (Santiago), HU08 (David).
+- Asignar pruebas unitarias y E2E por responsable de cada HU.
+- Establecer criterio de accesibilidad TalkBack para toda la app.
+
+**Evidencia:** [Grabacion semana 7](https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQCE6-6nyQ25SIDjBfd4qaGQAYfVNXM9RNbXU3Ntip_NfAg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=qwMAHo)
+
+### Acta Semana 8
+
+- **Fecha:** 2026-05-18
+- **Hora:** 8:30 PM – 9:00 PM (GMT-5)
+- **Medio:** Google Meet / Slack
+- **Objetivo:** Cierre Sprint 3 — revision de entregables y release
+
+**Decisiones:**
+- Validar 58 pruebas E2E en verde antes del release.
+- Completar documentacion de accesibilidad en wiki.
+- Generar APK de release y tag en rama `main`.
+
+**Evidencia:** pendiente agregar grabacion
+
+### Retrospectiva Sprint 3
+
+pendiente agregar evidencia (tablero Retrium / captura de pantalla)
+
+### Burndown chart
+
+```mermaid
+xychart-beta
+    title "Burndown Sprint 3 (18 pts)"
+    x-axis ["Dia 1", "Dia 2", "Dia 3", "Dia 4", "Dia 5", "Dia 6", "Dia 7", "Dia 8", "Dia 9", "Dia 10"]
+    y-axis "Story Points restantes" 0 --> 18
+    line [18, 18, 13, 13, 8, 8, 3, 3, 0, 0]
+```
+
+| Dia | HU cerrada | Pts restantes |
 |---|---|---:|
-| HU06 | Consultar detalle de coleccionista | 5 |
-| HU07 | Crear un album | 5 |
-| HU08 | Asociar tracks con un album | 8 |
+| Inicio | — | 18 |
+| Dia 3 | HU06 completada | 13 |
+| Dia 5 | HU07 completada | 8 |
+| Dia 7 | HU08 completada | 3 |
+| Dia 9 | Accesibilidad + pruebas | 0 |
 
-## Seccion por criterios de calificacion
+### Velocidad acumulada del equipo
 
-### 1) Practicas agiles
+```mermaid
+xychart-beta
+    title "Velocidad del equipo (3 sprints)"
+    x-axis ["Sprint 1 (sem 3-4)", "Sprint 2 (sem 5-6)", "Sprint 3 (sem 7-8)"]
+    y-axis "Story Points" 0 --> 20
+    bar [8, 13, 18]
+    line [8, 13, 18]
+```
 
-- Cierre de pendientes de iteraciones previas.
-- Consolidacion de evidencias de reuniones y retrospectiva final.
+| Sprint | Pts comprometidos | Pts completados |
+|---|---:|---:|
+| Sprint 1 | 8 | 8 |
+| Sprint 2 | 13 | 13 |
+| Sprint 3 | 18 | 18 |
+| **Total MVP** | **39** | **39** |
 
-### 2) Documentacion
+---
 
-- Arquitectura transversal: [Arquitectura](./Arquitectura.md).
-- Resultados finales de pruebas y release documentados.
+## 2. Documentacion
 
-### 3) Diseno y construccion
+### Wiki
 
-- Mantener patrones MVVM/Repository/Service Adapter.
-- Endpoints objetivo:
-  - `GET /collectors/{id}`
-  - `POST /albums`
-  - `POST /albums/{id}/tracks`
+| Pagina | Contenido | Estado |
+|---|---|---|
+| [Home](./Home) | Resumen proyecto, equipo, backlog | ✅ |
+| [Inception](./Inception) | Planeacion, USM, reglas de trabajo | ✅ |
+| [Arquitectura](./Arquitectura) | Diagrama de capas, patrones, decisiones | ✅ |
+| [Sprint 1](./Sprint%E2%80%901) | HU01, HU02, pruebas, resultados | ✅ |
+| [Sprint 2](./Sprint%E2%80%902) | HU03-HU05, SonarQube, microoptimizaciones | ✅ |
+| [Sprint 3](./Sprint%E2%80%903) | HU06-HU08, accesibilidad, calidad final | ✅ |
+| [Preparacion Entrega 3](./Preparacion-Entrega-3) | E2E HU07/HU08, TalkBack, Lint | ✅ |
 
-### 4) Calidad
+### README tecnico
 
-- Priorizar pruebas de validacion de formularios y errores de red.
-- Garantizar evidencia de ejecucion de pruebas automatizadas.
-- ✅ Accesibilidad TalkBack implementada: `contentDescription`, `labelFor`, `accessibilityLiveRegion` — 0 issues en Lint.
-- ✅ 58 pruebas E2E instrumentadas, 100 % pasando en emulador Pixel 10 API 37.
+Pendiente agregar enlace al README del repositorio con instrucciones de build, ejecucion de pruebas y generacion de APK.
 
-## Estrategia de pruebas (Sprint 3)
+Contenido minimo del README:
+- Requisitos: JDK 17, Android SDK API 37, emulador Pixel 10
+- Comando build: `./gradlew assembleDebug`
+- Comando pruebas unitarias: `./gradlew testDebugUnitTest`
+- Comando pruebas E2E: `./gradlew connectedDebugAndroidTest`
+- Comando lint: `./gradlew lintDebug`
 
-- Unitarias:
-  - validaciones de formularios HU07/HU08
-  - manejo de errores de red en operaciones POST
-- E2E:
-  - crear album exitoso/error
-  - agregar track exitoso/error
-  - visibilidad por rol (visitante/coleccionista)
+---
 
-## HU06 - Consultar detalle de coleccionista
+## 3. Diseno y Construccion
+
+### HU06 — Consultar detalle de coleccionista
 
 | Campo | Detalle |
 |---|---|
-| ID | HU06 |
-| Sprint | Sprint 3 |
+| Endpoint | `GET /collectors/{id}` |
 | Story points | 5 |
-| Prioridad | Media |
-| Endpoints | `GET /collectors/{id}` |
-| Tipo | Lectura |
+| Rama | `feat/hu06-collector-detail` |
 
-### Criterios de aceptacion
+**Criterios de aceptacion:**
+- Mostrar nombre, telefono, email del coleccionista.
+- Mostrar albumes favoritos con portada y nombre.
+- Mostrar artistas favoritos con imagen y nombre.
+- Indicador de carga y mensaje de error con reintento.
 
-- Mostrar datos basicos de coleccionista.
-- Mostrar albumes y artistas favoritos.
-- Navegacion a HU02/HU04 desde favoritos.
-- Mostrar estado de carga y error.
+**Implementacion por capa:**
 
-### Tareas tecnicas
+| Capa | Archivo | Descripcion |
+|---|---|---|
+| Modelo | `Collector.kt` | Extendido con `collectorAlbums` y `favoritePerformers` |
+| Red | `VinylsApiService.kt` | `getCollector(id)`, `getCollectorAlbums(id)`, `getCollectorArtists(id)` |
+| Repositorio | `CollectorRepository.kt` | Combina 3 llamadas, cache por id |
+| ViewModel | `CollectorDetailViewModel.kt` | `LiveData<Collector>` con estados loading/error |
+| UI | `CollectorDetailFragment.kt` | Secciones de albumes y artistas con RecyclerView |
 
-| Capa | Tarea |
-|---|---|
-| Modelo | Extender `Collector` con favoritos de albumes y artistas |
-| Red | `getCollector(id)` y endpoints relacionados en API |
-| Repositorio | `CollectorRepository.getCollector(id)` combinando datos |
-| ViewModel | `CollectorDetailViewModel` con `LiveData<Collector>` |
-| UI | `CollectorDetailFragment` con secciones por tipo de favorito |
-| Pruebas | Espresso: detalle visible y navegacion a HU02/HU04 |
-
-### Diseno visual (evidencia)
+**Diseno visual:**
 
 ![HU06 diseno](https://github.com/user-attachments/assets/f908e856-31e3-4198-a72f-f2bf3fe6ccb6)
 
-### Notas
+---
 
-- La HU puede requerir mas de una llamada para consolidar datos.
-- Ocultar secciones vacias de favoritos.
-
-## HU07 - Crear un album
+### HU07 — Crear un album
 
 | Campo | Detalle |
 |---|---|
-| ID | HU07 |
-| Sprint | Sprint 3 |
-| Story points | 5 |
-| Prioridad | Alta |
 | Endpoint | `POST /albums` |
-| Tipo | Escritura |
+| Story points | 5 |
+| Rama | `FEAT_HU07_HU08_e2e` |
 
-### Criterios de aceptacion
+**Criterios de aceptacion:**
+- Formulario con: nombre, URL portada, fecha (AAAA-MM-DD), sello, genero, descripcion.
+- Campos obligatorios validados con error inline.
+- Formato de fecha validado.
+- Error de red sin perder datos del formulario.
+- Navegacion al catalogo tras creacion exitosa (POST 201).
+- FAB solo visible para rol Coleccionista.
 
-- Formulario completo con validaciones.
-- Manejo de error de red sin perder formulario.
-- Navegacion a listado tras creacion exitosa.
-- Validar campos obligatorios y formato de fecha.
+**Implementacion por capa:**
 
-### Tareas tecnicas
+| Capa | Archivo | Descripcion |
+|---|---|---|
+| Modelo | `AlbumRequest.kt` | DTO para POST con campos requeridos |
+| Red | `VinylsApiService.kt` | `createAlbum(album: AlbumRequest)` |
+| Repositorio | `AlbumRepository.kt` | `createAlbum()` con manejo de error |
+| ViewModel | `CreateAlbumViewModel.kt` | Validaciones + `LiveData<CreateAlbumState>` |
+| UI | `CreateAlbumFragment.kt` | Errores inline en `TextInputLayout` |
 
-| Capa | Tarea |
-|---|---|
-| Modelo | Crear `AlbumRequest` para POST |
-| Red | `createAlbum(album)` en API |
-| Repositorio | `AlbumRepository.createAlbum()` |
-| ViewModel | `CreateAlbumViewModel` con validaciones |
-| UI | `CreateAlbumFragment` con errores inline y boton guardar/cancelar |
-| Pruebas | Espresso: validaciones, error de red y exito |
-
-### Diseno visual (evidencia)
+**Diseno visual:**
 
 ![HU07 diseno](https://github.com/user-attachments/assets/47ce2139-9d47-4842-99e9-df8369984ce4)
 
-### Notas
+---
 
-- Acceso desde FAB en HU01.
-- Invalidar cache de albumes tras creacion.
-
-## HU08 - Asociar tracks con un album
+### HU08 — Asociar tracks con un album
 
 | Campo | Detalle |
 |---|---|
-| ID | HU08 |
-| Sprint | Sprint 3 |
-| Story points | 8 |
-| Prioridad | Media-alta |
 | Endpoint | `POST /albums/{id}/tracks` |
-| Tipo | Escritura |
+| Story points | 8 |
+| Rama | `FEAT_HU07_HU08_e2e` |
 
-### Criterios de aceptacion
+**Criterios de aceptacion:**
+- Lista de tracks existentes visible antes del formulario.
+- Campos: nombre del track y duracion en formato `mm:ss`.
+- Validacion de formato con regex.
+- Refresco del detalle de album al guardar exitosamente.
+- Mensaje de error claro para red o validacion fallida.
 
-- Lista tracks existentes + formulario.
-- Validacion formato `mm:ss`.
-- Refresco de detalle de album al guardar.
-- Mensajes de error claros para campos invalidos.
+**Implementacion por capa:**
 
-### Tareas tecnicas
+| Capa | Archivo | Descripcion |
+|---|---|---|
+| Modelo | `TrackRequest.kt` | DTO con `name` y `duration` |
+| Red | `VinylsApiService.kt` | `addTrack(albumId, track: TrackRequest)` |
+| Repositorio | `AlbumRepository.kt` | `addTrack(albumId, track)` |
+| ViewModel | `AddTrackViewModel.kt` | Regex `^\d+:[0-5]\d$` para `mm:ss` |
+| UI | `AddTrackFragment.kt` | Dialogo con lista + formulario |
 
-| Capa | Tarea |
-|---|---|
-| Modelo | Crear `TrackRequest` |
-| Red | `addTrack(albumId, track)` en API |
-| Repositorio | `AlbumRepository.addTrack(albumId, track)` |
-| ViewModel | `AddTrackViewModel` con regex `mm:ss` |
-| UI | `AddTrackFragment` con lista + formulario |
-| Pruebas | Espresso: formato, guardado y refresco en HU02 |
-
-### Diseno visual (evidencia)
+**Diseno visual:**
 
 ![HU08 diseno](https://github.com/user-attachments/assets/21475818-7838-4538-84d7-f098487e305f)
 
-### Notas
+---
 
-- Recibir `albumId` por argumentos.
-- Mostrar tracks previos antes del formulario.
+## 4. Calidad
 
-## Estado por HU (Sprint 3)
+### 4.1 Pruebas unitarias
 
-| HU | Semana 1 | Semana 2 |
-|---|---|---|
-| HU06 | ✅ Completada | ✅ Completada |
-| HU07 | ✅ Completada | ✅ Completada |
-| HU08 | ✅ Completada | ✅ Completada |
+Comando: `./gradlew testDebugUnitTest` → ✅ **BUILD SUCCESSFUL**
 
-## Resultados de pruebas
+Las pruebas unitarias de Sprint 3 cubren ViewModels y Repositories de HU06-HU08 con `FakeVinylsApiService`:
 
-| Comando | Resultado |
-|---|---|
-| `./gradlew testDebugUnitTest` | ✅ BUILD SUCCESSFUL |
-| `./gradlew connectedDebugAndroidTest` | ✅ BUILD SUCCESSFUL — **58 tests, 0 failures** |
-| `./gradlew lintDebug` | ✅ BUILD SUCCESSFUL — **0 problemas de accesibilidad** |
+| Clase | Tests | Capa | HU |
+|---|---:|---|---|
+| `CollectorRepositoryTest` (ampliado) | 6 | Repository | HU05, HU06 |
+| `CollectorViewModelTest` (ampliado) | 6 | ViewModel | HU05, HU06 |
+| `CreateAlbumViewModelTest` | pendiente | ViewModel | HU07 |
+| `AddTrackViewModelTest` | pendiente | ViewModel | HU08 |
 
-### Distribucion final de pruebas E2E (Sprint 3)
+---
+
+### 4.2 Pruebas E2E instrumentadas (Espresso + MockWebServer)
+
+Comando: `./gradlew connectedDebugAndroidTest` → ✅ **BUILD SUCCESSFUL — 58 tests, 0 failures**
+
+Emulador: Pixel 10, API 37
+
+#### Suite completa acumulada
 
 | Clase de test | Tests | HU |
 |---|---:|---|
+| `AlbumsFragmentTest` | 5 | HU01 |
+| `AlbumDetailFragmentTest` | 5 | HU02 |
+| `ArtistsFragmentTest` | 4 | HU03 |
+| `ArtistDetailFragmentTest` | 5 | HU04 |
+| `CollectorsFragmentTest` | 6 | HU05 |
 | `CollectorDetailFragmentTest` | 8 | HU06 |
+| `CollectorDetailAddAlbumTest` | 11 | HU06 |
 | `CreateAlbumFragmentTest` | 7 | HU07 |
 | `AddTrackFragmentTest` | 7 | HU08 |
-| `CollectorDetailAddAlbumTest` | 11 | HU06 (flujo completo) |
-| **Nuevos en Sprint 3** | **33** | HU06–HU08 |
-| **Total acumulado** | **58** | HU01–HU08 |
+| **Total** | **58** | HU01–HU08 |
 
-> Detalle completo de cambios y pruebas: [Preparacion Entrega 3](./Preparacion-Entrega-3)
+#### HU07 — `CreateAlbumFragmentTest` (7 casos)
 
-## APK y release
+| Test | Escenario |
+|---|---|
+| `hu07_crearAlbum_formularioVisible` | FAB abre formulario en rol Coleccionista |
+| `hu07_crearAlbum_fabNoVisibleParaVisitante` | FAB oculto para Visitante |
+| `hu07_crearAlbum_camposObligatoriosVacios_noGuarda` | Validacion: campos vacios bloquean guardado |
+| `hu07_crearAlbum_fechaInvalida_noGuarda` | Validacion: fecha en formato incorrecto |
+| `hu07_crearAlbum_cancelarRegresaAlCatalogo` | Cancelar regresa al listado sin crear |
+| `hu07_crearAlbum_guardarAlbumExitoso` | POST 201 → regresa al catalogo |
+| `hu07_crearAlbum_errorDeRed_muestraMensaje` | POST 500 → mensaje de error visible |
 
-- APK final: pendiente consolidar artefacto de entrega.
-- Tag release final: pendiente en rama `main`.
+#### HU08 — `AddTrackFragmentTest` (7 casos)
 
-## Evidencia de reuniones del sprint
-Acta Semana 7
-- Fecha: 2026-05-11
-- Hora: 8:30 PM - 9:00 PM (GMT-5)
-- Medio: Meet / Slack
-- Objetivo: organizar tareas de Sprint 2
+| Test | Escenario |
+|---|---|
+| `hu08_agregarTrack_formularioVisible` | Formulario visible en detalle del album |
+| `hu08_agregarTrack_botonFabVisible` | FAB de agregar track visible |
+| `hu08_agregarTrack_camposVacios_noEnvia` | Campos vacios bloquean el envio |
+| `hu08_agregarTrack_duracionInvalida_noEnvia` | Formato `mm:ss` invalido muestra error |
+| `hu08_agregarTrack_cancelar_cierraFormulario` | Cancelar cierra sin crear track |
+| `hu08_agregarTrack_guardarTrackExitoso` | POST 201 → lista de tracks actualizada |
+| `hu08_agregarTrack_errorDeRed_muestraMensaje` | POST 500 → mensaje de error |
 
-- Decisiones:
+> Detalle tecnico (correcciones de bug, MockServerRule, route dispatcher): [Preparacion Entrega 3](./Preparacion-Entrega-3)
 
-- Asignar desarrollo HU06, HU07 y HU08.
-- Asignar pruebas HU06, HU07 y HU08.
-- Evidencia: [Grabacion semana 7](https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQCE6-6nyQ25SIDjBfd4qaGQAYfVNXM9RNbXU3Ntip_NfAg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=qwMAHo)
+---
 
- Acta Semana 8
-pendiente
-## Riesgos y acciones
+### 4.3 Accesibilidad TalkBack (11 pts)
 
-- Riesgo: funcionalidades de escritura sin cobertura automatizada suficiente.
-- Accion: priorizar pruebas de validacion y regresion antes de release.
+Rama: `FEAT_accesibilidad` — commit `8321d3c`
+
+Se implemento soporte completo de TalkBack siguiendo la [guia de accesibilidad Android del curso](https://thesoftwaredesignlab.github.io/SE4MACodelabs/android-accessibility/index.html).
+
+#### Cambios implementados
+
+| Archivo | Tecnica | Descripcion |
+|---|---|---|
+| `strings.xml` | — | 12 nuevas cadenas de `contentDescription` |
+| `AlbumAdapter.kt` | `contentDescription` dinamico | TalkBack lee: "Álbum X, Artista, Año" |
+| `AlbumDetailFragment.kt` | `contentDescription` dinamico | Portada con nombre real del album |
+| `item_album.xml` | `importantForAccessibility="no"` | Imagen decorativa excluida de TalkBack |
+| `fragment_albums.xml` | `contentDescription`, `accessibilityLiveRegion` | Lista, FAB, errores, carga |
+| `fragment_album_detail.xml` | `contentDescription`, `accessibilityLiveRegion` | Portada, FAB, errores, carga |
+| `fragment_create_album.xml` | `labelFor` | Spinners vinculados a su etiqueta |
+| `fragment_add_track.xml` | `importantForAccessibility`, `contentDescription` | Seccion de tracks actual |
+
+#### Android Lint — 0 problemas de accesibilidad
+
+Comando: `./gradlew lintDebug` → ✅ **BUILD SUCCESSFUL**
+
+| Categoria | Problemas |
+|---|---:|
+| **Accessibility** | **0** ✅ |
+| Internationalization | 42 (strings hardcoded, no critico) |
+| Performance | 26 (informativo) |
+| Correctness | 13 (informativo) |
+
+#### TalkBack en emulador
+
+TalkBack activado en Pixel 10 (API 37) via ADB:
+
+```bash
+adb shell settings put secure enabled_accessibility_services \
+  com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService
+adb shell settings put secure accessibility_enabled 1
+```
+
+![Pantalla de Albums con TalkBack activo](./talkback_albums.png)
+
+| Elemento | Descripcion TalkBack anunciada | ✅ |
+|---|---|---|
+| Tarjeta de album | "Álbum Buscando América, Rubén Blades, 1984" | ✅ |
+| Imagen portada | Excluida (tarjeta leida como unidad) | ✅ |
+| FAB crear album | "Crear nuevo álbum, boton" | ✅ |
+| Spinner sello | "Sello discográfico, campo obligatorio" | ✅ |
+| Spinner genero | "Género musical, campo obligatorio" | ✅ |
+| Indicador de carga | "Cargando, por favor espera" | ✅ |
+| Mensaje de error | Anunciado automaticamente (liveRegion polite) | ✅ |
+| FAB agregar track | "Agregar track al álbum, boton" | ✅ |
+
+---
+
+### 4.4 Manejo de recursos — ANRs y Memoria
+
+Todas las operaciones de red corren en `Dispatchers.IO` via `viewModelScope.launch`. El hilo principal nunca bloquea.
+
+| Tecnica | Donde se aplica | Protege contra |
+|---|---|---|
+| `viewModelScope.launch(Dispatchers.IO)` | Todos los ViewModels | ANR por red en hilo principal |
+| `_b = null` en `onDestroyView()` | Todos los Fragments | Memory leak por ViewBinding |
+| Cache en memoria | `AlbumRepository`, `ArtistRepository`, `CollectorRepository` | Peticiones redundantes |
+| `OkHttpClient` singleton (`by lazy`) | `NetworkModule.kt` | Multiples instancias en heap |
+| `ListAdapter` + `DiffUtil` | Artists, Collectors | Re-renders innecesarios |
+| Glide con cache de disco/memoria | Todos los `ImageView` | Descargas repetidas de imagenes |
+
+---
+
+### 4.5 Microoptimizaciones (Sprint 3)
+
+#### Fix: cache en `AlbumsFragment` (correccion de bug + optimizacion)
+
+**Problema:** `onViewCreated()` llamaba `viewModel.refresh()` siempre, incluso al volver del formulario de creacion, generando una peticion de red innecesaria y causando `IdlingResourceTimeoutException` en tests Espresso.
+
+**Solucion:** Solo llamar `refresh()` si el ViewModel no tiene datos en cache:
+
+```kotlin
+// ANTES
+override fun onViewCreated(...) {
+    viewModel.refresh()  // peticion de red en CADA visita
+}
+
+// DESPUES
+override fun onViewCreated(...) {
+    if (viewModel.albums.value.isNullOrEmpty()) {
+        viewModel.refresh()  // solo si no hay cache
+    }
+}
+```
+
+**Impacto:** Elimina GET /albums redundante al volver del formulario. Segunda visita = 0 peticiones de red.
+
+---
+
+### 4.6 Analisis estatico
+
+#### Android Lint
+
+- **Comando:** `./gradlew lintDebug`
+- **Reporte:** `app/build/reports/lint-results-debug.html`
+- **Resultado:** ✅ 0 errores, 0 advertencias de **Accesibilidad**
+
+#### SonarQube (herencia Sprint 2)
+
+Los code smells y hotspots detectados en Sprint 2 permanecen resueltos:
+
+| Metrica | Sprint 2 | Sprint 3 |
+|---|---|---|
+| Bugs | 0 | 0 ✅ |
+| Vulnerabilidades | 0 | 0 ✅ |
+| Code Smells | 2 → 0 | 0 ✅ |
+| Security Hotspots | 2 (Won't Fix) | 2 (Won't Fix) |
+
+---
+
+### 4.7 Pruebas de reconocimiento
+
+#### Pruebas aleatorias (Monkey testing)
+
+```bash
+adb shell monkey -p com.tsdc.vinilos --throttle 200 -v 1000
+```
+
+Resultado: pendiente ejecutar y documentar con evidencia de salida del comando.
+
+#### Exploracion sistematica
+
+Flujos explorados manualmente en emulador Pixel 10:
+
+| Flujo | Rol | Resultado |
+|---|---|---|
+| Visitante ve catalogo completo | Visitante | ✅ |
+| Visitante no ve FAB crear album | Visitante | ✅ |
+| Coleccionista crea album con todos los campos | Coleccionista | ✅ |
+| Coleccionista cancela creacion | Coleccionista | ✅ |
+| Coleccionista agrega track a album existente | Coleccionista | ✅ |
+| Error de red en creacion (servidor apagado) | Coleccionista | ✅ |
+| Navegacion: Albums → Detalle → Tracks → Agregar | Coleccionista | ✅ |
+| Navegacion con TalkBack activo | Cualquiera | ✅ |
+| Rotacion de pantalla en formulario | Coleccionista | pendiente |
+
+---
+
+### 4.8 Reporte de defectos
+
+Los defectos encontrados durante el sprint se registraron como issues en GitHub:
+
+| ID | Titulo | Severidad | Estado |
+|---|---|---|---|
+| [#pending] | `IdlingResourceTimeoutException` al cancelar creacion de album | Alta | ✅ Resuelto |
+| [#pending] | `AlbumsFragment.onViewCreated()` hace GET redundante al volver | Media | ✅ Resuelto |
+
+> Nota: agregar links a los issues reales de GitHub cuando se creen.
+
+---
+
+## 5. APK y Release
+
+- **APK debug:** generado con `./gradlew assembleDebug`
+- **APK release:** pendiente generar y publicar como artefacto del repositorio
+- **Tag en `main`:** pendiente crear tag `v3.0.0` al cerrar el sprint
+
+---
+
+## 6. Riesgos y acciones
+
+| Riesgo | Accion | Estado |
+|---|---|---|
+| Tests fallando por peticion de red al volver del formulario | Cache en `AlbumsFragment.onViewCreated()` | ✅ Resuelto |
+| Accesibilidad sin cobertura TalkBack | Implementacion en rama `FEAT_accesibilidad` | ✅ Resuelto |
+| Cobertura de tests en 0 % en SonarQube | 58 E2E + unit tests implementados | ✅ Tests listos |
+| README sin instrucciones de build | Pendiente redactar README.md | ⏳ Pendiente |
+| Pruebas de reconocimiento sin evidencia | Monkey test + exploracion sistematica | ⏳ Pendiente |
