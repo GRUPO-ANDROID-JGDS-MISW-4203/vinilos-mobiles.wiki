@@ -411,7 +411,7 @@ Todas las operaciones de red corren en `Dispatchers.IO` via `viewModelScope.laun
 |---|---|---|
 | `viewModelScope.launch(Dispatchers.IO)` | Todos los ViewModels | ANR por red en hilo principal |
 | `_b = null` en `onDestroyView()` | Todos los Fragments | Memory leak por ViewBinding |
-| Cache en memoria | `AlbumRepository`, `ArtistRepository`, `CollectorRepository` | Peticiones redundantes |
+| Room (cache persistente SQLite) | `AlbumRepository`, `ArtistRepository`, `CollectorRepository` | Peticiones redundantes y uso offline |
 | `OkHttpClient` singleton (`by lazy`) | `NetworkModule.kt` | Multiples instancias en heap |
 | `ListAdapter` + `DiffUtil` | Artists, Collectors | Re-renders innecesarios |
 | Glide con cache de disco/memoria | Todos los `ImageView` | Descargas repetidas de imagenes |
@@ -420,7 +420,111 @@ Todas las operaciones de red corren en `Dispatchers.IO` via `viewModelScope.laun
 
 ### 4.5 Microoptimizaciones (Sprint 3)
 
-#### Fix: cache en `AlbumsFragment` (correccion de bug + optimizacion)
+#### Microoptimizacion principal — Cache persistente con Room
+
+La principal optimizacion implementada es reemplazar cualquier cache volátil en memoria por una **base de datos Room** (SQLite) que persiste entre sesiones y funciona como fuente de datos offline.
+
+Referencia: [Android Codelabs — Room with a View](https://developer.android.com/codelabs/android-room-with-a-view-kotlin)
+
+**Arquitectura de cache implementada:**
+
+```
+Red (Retrofit)
+     │  éxito → guarda en Room
+     ↓
+VinylsApiService
+     │  error de red → lee de Room
+     ↓
+Repository  ←──────────── Room (SQLite)
+     │
+ViewModel (LiveData)
+     │
+Fragment (UI)
+```
+
+**Archivos creados:**
+
+| Archivo | Tipo | Descripcion |
+|---|---|---|
+| `VinylsApp.kt` | `Application` | Inicializa `VinylsDatabase` al arrancar la app |
+| `VinylsDatabase.kt` | `@Database` | Singleton Room con 3 entidades y `TypeConverters` |
+| `AlbumEntity.kt` | `@Entity` | Tabla `albums`: id, name, cover, releaseDate, genre, recordLabel, performers (JSON), tracks (JSON) |
+| `ArtistEntity.kt` | `@Entity` | Tabla `artists`: id, name, image, description, date, dateType |
+| `CollectorEntity.kt` | `@Entity` | Tabla `collectors`: id, name, telephone, email, favoriteAlbums (JSON), favoritePerformers (JSON) |
+| `AlbumDao.kt` | `@Dao` | `getAll()`, `getById()`, `insertAll()`, `insert()`, `deleteAll()` |
+| `ArtistDao.kt` | `@Dao` | `getAll()`, `getById()`, `insertAll()`, `insert()` |
+| `CollectorDao.kt` | `@Dao` | `getAll()`, `getById()`, `insertAll()`, `insert()` |
+| `Converters.kt` | `@TypeConverters` | Serializa `List<Performer>` y `List<Track>` a/desde JSON con Gson |
+
+**Patron offline-first en los repositorios:**
+
+```kotlin
+// AlbumRepository — mismo patron en ArtistRepository y CollectorRepository
+suspend fun getAlbums(): List<Album> {
+    return try {
+        val remote = apiProvider().getAlbums()
+        albumDao?.insertAll(remote.map { it.toEntity() })  // persiste en SQLite
+        remote
+    } catch (e: HttpException) {
+        throw e                                             // error HTTP explicito → propaga
+    } catch (e: Exception) {
+        albumDao?.getAll()?.map { it.toAlbum() }           // red caida → lee Room
+            ?.takeIf { it.isNotEmpty() }
+            ?: fallbackAlbums                              // Room vacio → datos de muestra
+    }
+}
+```
+
+**`VinylsDatabase` — singleton thread-safe:**
+
+```kotlin
+@Database(entities = [AlbumEntity::class, ArtistEntity::class, CollectorEntity::class],
+          version = 1, exportSchema = false)
+@TypeConverters(Converters::class)
+abstract class VinylsDatabase : RoomDatabase() {
+    abstract fun albumDao(): AlbumDao
+    abstract fun artistDao(): ArtistDao
+    abstract fun collectorDao(): CollectorDao
+
+    companion object {
+        @Volatile private var INSTANCE: VinylsDatabase? = null
+
+        fun getInstance(context: Context): VinylsDatabase =
+            INSTANCE ?: synchronized(this) {
+                INSTANCE ?: Room.databaseBuilder(
+                    context.applicationContext, VinylsDatabase::class.java, "vinyls.db"
+                ).build().also { INSTANCE = it }
+            }
+    }
+}
+```
+
+**`TypeConverters` — listas como JSON en columnas SQLite:**
+
+```kotlin
+object Converters {
+    @TypeConverter @JvmStatic
+    fun fromPerformerList(performers: List<Performer>): String = gson.toJson(performers)
+
+    @TypeConverter @JvmStatic
+    fun toPerformerList(json: String): List<Performer> =
+        gson.fromJson(json, object : TypeToken<List<Performer>>() {}.type) ?: emptyList()
+    // idem para List<Track>
+}
+```
+
+**Beneficios medibles:**
+
+| Escenario | Sin Room | Con Room |
+|---|---|---|
+| Segunda apertura de lista (red disponible) | GET a la API | GET a la API + persiste en SQLite |
+| Red caida / avion | Pantalla de error | Datos previos desde SQLite |
+| Reinicio de la app con datos cacheados | Lista vacia | Lista con datos de la ultima sesion |
+| Rotacion de pantalla | GET de red (si no habia cache en VM) | ViewModel lee de Room |
+
+---
+
+#### Microoptimizacion secundaria — Fix en `AlbumsFragment`
 
 **Problema:** `onViewCreated()` llamaba `viewModel.refresh()` siempre, incluso al volver del formulario de creacion, generando una peticion de red innecesaria y causando `IdlingResourceTimeoutException` en tests Espresso.
 
