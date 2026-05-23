@@ -274,7 +274,81 @@ adb shell settings put secure accessibility_enabled 1
 
 ---
 
-## 3. Resumen de cambios tecnicos por archivo
+## 3. Pruebas automatizadas de accesibilidad — ATF + Espresso
+
+### Contexto
+
+Ademas de TalkBack y Lint, se integro el **Accessibility Test Framework (ATF)** de Google directamente con Espresso. Esto permite que cada interaccion del test (`click`, `scroll`, etc.) dispare automaticamente un analisis de accesibilidad sobre la jerarquia de vistas visible en ese momento.
+
+### Dependencia agregada
+
+En `app/build.gradle`:
+
+```groovy
+// Accessibility checks — ATF integrado con Espresso
+androidTestImplementation 'androidx.test.espresso:espresso-accessibility:3.7.0'
+```
+
+### Clase de test: `AccessibilityValidationTest`
+
+Ubicacion: `app/src/androidTest/.../accessibility/AccessibilityValidationTest.kt`
+
+Configuracion principal:
+
+```kotlin
+@BeforeClass
+@JvmStatic
+fun enableAccessibilityChecks() {
+    AccessibilityChecks.enable()
+        .setRunChecksFromRootView(true)  // analiza TODA la jerarquia, no solo la vista tocada
+}
+```
+
+Con `setRunChecksFromRootView(true)`, cada vez que Espresso ejecuta un `perform(click())` o `perform(scrollTo())`, el ATF analiza todos los elementos visibles en pantalla y falla el test si detecta cualquier violacion de accesibilidad.
+
+### Que valida el ATF automaticamente
+
+| Categoria | Que verifica |
+|---|---|
+| **Contraste de color** | Ratio texto/fondo ≥ 4.5:1 (texto normal) o ≥ 3:1 (texto grande) |
+| **Touch targets** | Elementos clickables ≥ 48dp × 48dp |
+| **`contentDescription`** | Imagenes y botones con descripcion legible por TalkBack |
+| **`labelFor`** | Spinners y campos vinculados a su etiqueta de texto |
+| **`importantForAccessibility`** | Elementos decorativos correctamente excluidos |
+| **Texto duplicado** | TalkBack no lee el mismo texto dos veces para un elemento |
+
+### Resultados: ✅ 6/6 PASSED — 0 failures, 0 errors
+
+Ejecutado en emulador Pixel 10 (API 37), 2026-05-23:
+
+```
+./gradlew :app:connectedDebugAndroidTest \
+  -Pandroid.testInstrumentationRunnerArguments.class=\
+  com.tsdc.vinilos.ui.accessibility.AccessibilityValidationTest
+```
+
+| Test | Pantalla | Rol | Resultado |
+|---|---|---|---|
+| `acc01_albumsFragment_noAccessibilityErrors` | Lista de albumes | Visitante | ✅ PASSED |
+| `acc02_albumDetailFragment_noAccessibilityErrors` | Detalle de album | Visitante | ✅ PASSED |
+| `acc03_artistsFragment_noAccessibilityErrors` | Lista de artistas | Visitante | ✅ PASSED |
+| `acc04_collectorsFragment_noAccessibilityErrors` | Lista de coleccionistas | Visitante | ✅ PASSED |
+| `acc05_createAlbumFragment_noAccessibilityErrors` | Formulario crear album | Coleccionista | ✅ PASSED |
+| `acc06_addTrackFragment_noAccessibilityErrors` | Formulario agregar track | Coleccionista | ✅ PASSED |
+
+> Los 6 tests pasaron sin ninguna violacion de accesibilidad detectada por el ATF, confirmando que los `contentDescription` dinamicos, los `labelFor` en spinners y los `importantForAccessibility` implementados en la rama `FEAT_accesibilidad` son correctos.
+
+### Cobertura acumulada de accesibilidad
+
+| Herramienta | Alcance | Resultado |
+|---|---|---|
+| Android Lint | Analisis estatico de layouts XML | ✅ 0 errores de Accessibility |
+| ATF (AccessibilityChecks) | 6 pantallas en runtime con Espresso | ✅ 6/6 PASSED |
+| TalkBack manual | Navegacion con lector de pantalla | ✅ 7 capturas verificadas |
+
+---
+
+## 4. Resumen de cambios tecnicos por archivo
 
 | Archivo | Tipo de cambio | Proposito |
 |---|---|---|
