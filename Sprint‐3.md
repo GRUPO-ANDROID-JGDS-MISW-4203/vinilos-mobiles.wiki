@@ -994,7 +994,7 @@ Acta Semana 7
 
 - Asignar desarrollo HU03, HU04 y HU05.
 - Asignar pruebas HU06, HU07 y HU08.
-- Evidencia: [Grabacion semana 7](https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQDQakWfq0uySIeaSi3bODC_AdRoW4N1Ax1Mf9hB0XUvKxg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=I37kGL)
+- Evidencia: [Grabacion semana 7](https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQCE6-6nyQ25SIDjBfd4qaGQAYfVNXM9RNbXU3Ntip_NfAg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=NJguDZ)
 
  Acta Semana 8
 - Fecha: 2026-05-18
