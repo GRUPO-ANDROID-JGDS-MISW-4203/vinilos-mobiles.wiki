@@ -116,7 +116,7 @@ Contenido minimo del README:
 ## 3. Arquitectura
 
 ### Patron arquitectonico — MVVM + Repository + Offline-First
-
+[Arquitectura](Arquitectura)
 La aplicacion sigue el patron **MVVM (Model-View-ViewModel)** recomendado por Android Jetpack, complementado con el **patron Repository** y una estrategia **Offline-First** sustentada en Room.
 
 ```
