@@ -81,6 +81,11 @@ xychart-beta
 
 ---
 
+## Analisis y concluciones
+Para este tercer sprint el equipo esta complementamente integrado se conocen las fortalezas y el proceso de desarrollo. Lo anterior facilita y estandariza el proceso generando resultados conocidos dentro del tiempo esperado. La velocidad ahora es consistente y las estimaciones se acercan directamente al verdadero tiempo de ejecucion.
+
+Aunque se puede generar estimaciones iniciales de un proyecto la experiencia y las manos a la obra permiten afinar detalles y calcular con mayor seguridad el desarrollo de una solucion de tecnologia
+
 ## 2. Documentacion
 
 ### Wiki
