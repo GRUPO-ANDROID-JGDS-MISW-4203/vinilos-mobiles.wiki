@@ -41,11 +41,7 @@
 - Completar documentacion de accesibilidad en wiki.
 - Generar APK de release y tag en rama `main`.
 
-**Evidencia:** pendiente agregar grabacion
 
-### Retrospectiva Sprint 3
-
-pendiente agregar evidencia (tablero Retrium / captura de pantalla)
 
 ### Burndown chart
 
