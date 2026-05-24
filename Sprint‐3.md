@@ -33,6 +33,7 @@
 - **Hora:** 8:30 PM – 9:00 PM (GMT-5)
 - **Medio:** Google Meet / Slack
 - **Objetivo:** Cierre Sprint 3 — revision de entregables y release
+
 **Evidencia:** [Grabacion semana 8](https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQDQakWfq0uySIeaSi3bODC_AdRoW4N1Ax1Mf9hB0XUvKxg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=I37kGL)
 
 **Decisiones:**
