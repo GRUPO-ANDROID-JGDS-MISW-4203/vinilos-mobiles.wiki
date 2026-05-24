@@ -992,7 +992,7 @@ Acta Semana 7
 
 - Decisiones:
 
-- Asignar desarrollo HU03, HU04 y HU05.
+- Asignar desarrollo HU06, HU07 y HU08.
 - Asignar pruebas HU06, HU07 y HU08.
 - Evidencia: [Grabacion semana 7](https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQCE6-6nyQ25SIDjBfd4qaGQAYfVNXM9RNbXU3Ntip_NfAg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=NJguDZ)
 
