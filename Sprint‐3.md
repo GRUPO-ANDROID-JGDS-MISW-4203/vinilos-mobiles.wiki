@@ -417,6 +417,10 @@ com.tsdc.vinilos/
 
 ### 5.1 Pruebas unitarias
 
+Estrategia de pruebas: 
+[estrategia-pruebas.docx](https://github.com/user-attachments/files/28186767/estrategia-pruebas.docx)
+
+
 Comando: `./gradlew testDebugUnitTest` → ✅ **BUILD SUCCESSFUL — 72 tests, 0 failures, 0 errors**
 
 Todas las clases de test usan `FakeVinylsApiService` (implementacion de `VinylsApiService` con datos de prueba) e implementaciones fake de los DAOs de Room para no depender de red ni base de datos en tests JVM puro.
