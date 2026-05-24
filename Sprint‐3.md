@@ -33,6 +33,7 @@
 - **Hora:** 8:30 PM – 9:00 PM (GMT-5)
 - **Medio:** Google Meet / Slack
 - **Objetivo:** Cierre Sprint 3 — revision de entregables y release
+**Evidencia:** [Grabacion semana 8](https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQDQakWfq0uySIeaSi3bODC_AdRoW4N1Ax1Mf9hB0XUvKxg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=I37kGL)
 
 **Decisiones:**
 - Validar 58 pruebas E2E en verde antes del release.
@@ -983,21 +984,3 @@ Los defectos encontrados durante el sprint se registraron como issues en GitHub:
 | README sin instrucciones de build | README.md actualizado con requisitos, comandos y stack | ✅ Resuelto |
 | Pruebas de reconocimiento sin evidencia | Monkey test + exploracion sistematica | ✅ Resuelto |
 
-## 8. Evidencia de reuniones del sprint
-Acta Semana 7
-- Fecha: 2026-05-11
-- Hora: 8:30 PM - 9:00 PM (GMT-5)
-- Medio: Meet / Slack
-- Objetivo: organizar tareas de Sprint 2
-
-- Decisiones:
-
-- Asignar desarrollo HU06, HU07 y HU08.
-- Asignar pruebas HU06, HU07 y HU08.
-- Evidencia: [Grabacion semana 7](https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQCE6-6nyQ25SIDjBfd4qaGQAYfVNXM9RNbXU3Ntip_NfAg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=NJguDZ)
-
- Acta Semana 8
-- Fecha: 2026-05-18
-- Hora: 8:30 PM - 9:00 PM (GMT-5)
-- Medio: Meet / Slack
-- Evidencia: [Grabacion semana 8](https://uniandes-my.sharepoint.com/:v:/g/personal/d_cabarcasb_uniandes_edu_co/IQDQakWfq0uySIeaSi3bODC_AdRoW4N1Ax1Mf9hB0XUvKxg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=I37kGL)
